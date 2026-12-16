@@ -1,0 +1,11 @@
+# Ham veri ve büyük dosyalar repoya konmaz (LIDC-IDRI / LUNA16 kendi lisans ve kullanım koşullarıyla indirilir)
+data/
+*.mhd
+*.raw
+*.dcm
+*.npy
+*.pt
+*.pth
+__pycache__/
+.venv/
+.ipynb_checkpoints/
