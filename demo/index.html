@@ -5,309 +5,439 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="NoduleBN: LIDC-IDRI üzerinde belirsizlik altında karar veren akciğer nodülü ajanının etkileşimli final demosu. Araştırma prototipi, klinik karar aracı değildir.">
 <title>NoduleBN Ajan Demosu</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f3d5dc'/%3E%3Cpath d='M6 0h13v32H6z' fill='%23e3b64a'/%3E%3Cpath d='M6 0C7 16 11 26 19 32H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z' fill='%232b6cb0'/%3E%3Ccircle cx='18' cy='13' r='6' fill='%2310211f' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://nodulebn-demo.vercel.app/">
+<meta name="theme-color" content="#0e312e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1211" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://nodulebn-demo.vercel.app/">
+<meta property="og:title" content="NoduleBN Ajan Demosu">
+<meta property="og:description" content="NoduleBN: LIDC-IDRI üzerinde belirsizlik altında karar veren akciğer nodülü ajanının etkileşimli final demosu. Araştırma prototipi, klinik karar aracı değildir.">
+<meta property="og:image" content="https://nodulebn-demo.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<script>try{const t=localStorage.getItem('nbn-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style>
-:root{
---bg:#f3f5f7; --panel:#ffffff; --ink:#16202a; --muted:#5b6876; --line:#d9dfe6;
---accent:#0f7c8c; --accent-soft:#e1f1f3;
---mal:#c2413b; --ben:#2f8a4f; --ref:#b7791f;
---mal-soft:#f8e3e1; --ben-soft:#e2f2e7; --ref-soft:#f8eedb;
---f-display:"Sora",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
---bg:#0e141a; --panel:#151d25; --ink:#e4eaf0; --muted:#94a2b0; --line:#28333e;
---accent:#4cc0cf; --accent-soft:#12313a; --mal:#ef7a72; --ben:#6cc58b; --ref:#e2aa52;
---mal-soft:#3a1f1e; --ben-soft:#17321f; --ref-soft:#36290f; color-scheme:dark}}
-:root[data-theme="dark"]{
---bg:#0e141a; --panel:#151d25; --ink:#e4eaf0; --muted:#94a2b0; --line:#28333e;
---accent:#4cc0cf; --accent-soft:#12313a; --mal:#ef7a72; --ben:#6cc58b; --ref:#e2aa52;
---mal-soft:#3a1f1e; --ben-soft:#17321f; --ref-soft:#36290f; color-scheme:dark}
+/* Renk rolleri: ben/ref/mal yalnızca eylemler, a2/a7 yalnızca ajanlar için. Denetimler mürekkep rengindedir. */
+:root{color-scheme:light;
+--bg:#f6f8f7;--soft:#e8eeec;--ink:#10211f;--mut:#4a5d5a;--line:#cdd8d5;--track:#dbe3e1;--grey:#6b7d7a;--s3:#7d8e8b;
+--rail:#0e312e;--rail-ink:#fff;--rail-mut:#b3cbc6;--rail-on:#1d4a45;
+--warn:#f5c95c;--warn-ink:#241a00;
+--ben:#2b6cb0;--ref:#a86a00;--mal:#b3264a;--ben-t:#d5e4f3;--ref-t:#f3ead6;--mal-t:#f3d5dc;
+--a2:#007a5e;--a7:#5a2a86;--a2-t:#cfe6df;
+--d:"Red Hat Display",system-ui,sans-serif;--b:"Red Hat Text",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+--bg:#0f1a19;--soft:#1a2927;--ink:#e6efed;--mut:#a3b7b3;--line:#2c3f3c;--track:#2a3b39;--grey:#8a9d99;--s3:#5d726e;
+--rail:#0a1211;--rail-ink:#e6efed;--rail-mut:#a3b7b3;--rail-on:#1d322f;
+--warn:#e3b64a;--warn-ink:#1d1500;
+--ben:#5b9be0;--ref:#c98a1e;--mal:#e0607c;--ben-t:#18324c;--ref-t:#3b3015;--mal-t:#46222e;
+--a2:#1fa582;--a7:#dcc6ff;--a2-t:#17443a}}
+:root[data-theme="dark"]{color-scheme:dark;
+--bg:#0f1a19;--soft:#1a2927;--ink:#e6efed;--mut:#a3b7b3;--line:#2c3f3c;--track:#2a3b39;--grey:#8a9d99;--s3:#5d726e;
+--rail:#0a1211;--rail-ink:#e6efed;--rail-mut:#a3b7b3;--rail-on:#1d322f;
+--warn:#e3b64a;--warn-ink:#1d1500;
+--ben:#5b9be0;--ref:#c98a1e;--mal:#e0607c;--ben-t:#18324c;--ref-t:#3b3015;--mal-t:#46222e;
+--a2:#1fa582;--a7:#dcc6ff;--a2-t:#17443a}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
-body.pres{font-size:18px}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 56px;display:grid;gap:30px}
-body.pres .wrap{max-width:1280px}
-h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
-h1{font-size:1.9rem} h2{font-size:1.3rem} h3{font-size:1rem}
-p{margin:0}
-.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
-header{display:grid;gap:12px}
-header p{max-width:70ch;color:var(--muted)}
-.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.topbar nav{display:flex;flex-wrap:wrap;gap:6px}
-.topbar a{font-size:.82rem;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 10px}
-.topbar a:hover{border-color:var(--accent);color:var(--accent)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--panel);color:var(--muted)}
-.chip b{color:var(--ink);font-weight:600}
-.warn{border:1px solid var(--ref);background:var(--ref-soft);border-radius:8px;padding:10px 14px;font-size:.9rem}
-section{display:grid;gap:14px;scroll-margin-top:12px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px}
-.tabs button,.tgl{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
-.tabs button[aria-pressed="true"],.tgl[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
-@media (max-width:820px){.lab{grid-template-columns:minmax(0,1fr)}}
-.lab>*{min-width:0;display:grid;gap:14px;align-content:start}
-.stratum{font-size:.9rem;color:var(--muted)}
-table{border-collapse:collapse;width:100%;font-size:.88rem}
-th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
-td.num,th.num{text-align:right}
-.scroll{overflow-x:auto}
-.pbig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.pbig .v{font-family:var(--f-mono);font-size:2rem;font-weight:500}
-.meter{height:8px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
-.meter i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
-.sliders{display:grid;gap:10px}
-.sl{display:grid;grid-template-columns:9.5rem minmax(0,1fr) 4rem;gap:10px;align-items:center;font-size:.88rem}
-.sl input{width:100%}
-.sl output{font-family:var(--f-mono);text-align:right}
-.risks{display:grid;gap:8px}
-.risk{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 4.2rem;gap:10px;align-items:center;font-size:.88rem}
-.bar{height:14px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
-.bar i{position:absolute;inset:0 auto 0 0}
-.risk.best{font-weight:600}
-.decision{border-radius:8px;padding:12px 14px;display:grid;gap:4px}
-.decision .act{font-family:var(--f-display);font-size:1.15rem;font-weight:600}
-.d-mal{background:var(--mal-soft)} .d-mal .act{color:var(--mal)}
-.d-ben{background:var(--ben-soft)} .d-ben .act{color:var(--ben)}
-.d-ref{background:var(--ref-soft)} .d-ref .act{color:var(--ref)}
-.pos{color:var(--ben)} .neg{color:var(--muted)}
-.btnrow{display:flex;flex-wrap:wrap;gap:8px}
-.btn{font:inherit;font-size:.88rem;border-radius:6px;padding:8px 12px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--panel);font-weight:500}
-.btn.ghost{background:transparent;color:var(--accent)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.note{font-size:.82rem;color:var(--muted)}
-body.pres .note{font-size:.95rem}
-.truth{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:.9rem}
-.hl{background:var(--accent-soft)}
-.agentgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (max-width:560px){.agentgrid{grid-template-columns:minmax(0,1fr)}}
-.agentgrid>div{min-width:0}
-.pill{display:inline-block;font-size:.75rem;border-radius:4px;padding:1px 6px;font-weight:600}
-.p-mal{background:var(--mal-soft);color:var(--mal)} .p-ben{background:var(--ben-soft);color:var(--ben)} .p-ref{background:var(--ref-soft);color:var(--ref)}
-.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
-@media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
-.grid2>*{min-width:0}
-.heat{display:grid;grid-template-columns:5rem repeat(4,minmax(0,1fr));gap:4px;font-size:.85rem}
-.heat .h{color:var(--muted);font-size:.75rem;display:flex;align-items:end;justify-content:center;padding:4px}
-.heat .rh{justify-content:flex-start;align-items:center}
-.cell{border-radius:5px;padding:10px 4px;text-align:center;font-family:var(--f-mono);border:1px solid var(--line)}
-.cell.dist{border:2px solid var(--ink);font-weight:600}
-.findings{display:grid;gap:10px;padding:0;margin:0;list-style:none}
-.findings li{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:8px}
-.findings .mk{font-weight:700;font-family:var(--f-mono)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--panel);display:grid;gap:2px;align-content:start}
-.stat .big{font-family:var(--f-mono);font-size:1.5rem;font-weight:500}
-.stat .lbl{font-size:.8rem;color:var(--muted)}
-.stat.am .big{color:var(--ref)}
-.hv{display:grid;gap:10px}
-.hv .row{display:grid;grid-template-columns:7rem minmax(0,1fr) 5rem;gap:10px;align-items:center;font-size:.88rem}
-.wi{display:grid;gap:6px}
-.wi .r{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:8px;align-items:center;font-size:.85rem}
-.wi .opts{display:flex;flex-wrap:wrap;gap:4px}
-.wi .o{font-family:var(--f-mono);font-size:.78rem;border:1px solid var(--line);border-radius:5px;padding:3px 6px;min-width:3.6rem;text-align:center}
-.wi .o.cur{outline:2px solid var(--ink);outline-offset:1px}
-.wi .o.chg{font-weight:700}
-.o-mal{background:var(--mal-soft)} .o-ben{background:var(--ben-soft)} .o-ref{background:var(--ref-soft)}
-footer{font-size:.8rem;color:var(--muted);display:grid;gap:6px;max-width:80ch}
-@media (prefers-reduced-motion:no-preference){.bar i,.meter i{transition:width .25s ease}}
+html{font-size:100%;-webkit-text-size-adjust:100%;scrollbar-color:var(--grey) var(--bg)}
+html.pres{font-size:115.625%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--b)}
+h1,h2,h3,h4,p,dl,dd,ul{margin:0}
+h1,h2,h3,h4{font-family:var(--d);text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+sub{font-size:.72em;line-height:0}
+svg{display:block;max-width:100%}
+::selection{background:var(--ink);color:var(--bg)}
+a,button,input{accent-color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.skip{position:absolute;left:-999px;z-index:9;background:var(--ink);color:var(--bg);padding:.7rem 1rem}
+.skip:focus{left:1rem;top:1rem}
+
+/* İskelet */
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);background:linear-gradient(to right,var(--rail) 260px,transparent 260px)}
+.rail{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;align-self:start;background:var(--rail);color:var(--rail-ink);padding:28px 16px 20px;display:flex;flex-direction:column}
+.rail :focus-visible{outline-color:var(--rail-ink)}
+.brand{padding:0 10px}
+h1{font-weight:800;font-size:1.75rem;line-height:1.1;letter-spacing:-.015em}
+h1 span{display:block;font-weight:500;font-size:1.06rem;line-height:1.3;letter-spacing:0;margin-top:8px}
+.course{font-size:.84rem;color:var(--rail-mut);margin-top:12px}
+.nav{margin-top:28px;display:grid;gap:2px}
+.nav a{color:var(--rail-mut);text-decoration:none;font-size:.95rem;font-weight:500;padding:0 10px;min-height:42px;display:flex;align-items:center;border-radius:4px}
+.nav a:hover{color:var(--rail-ink)}
+.nav a[aria-current]{background:var(--rail-on);color:var(--rail-ink);font-weight:700}
+.tools{margin-top:auto;padding:20px 10px 0;display:grid;gap:8px}
+.tool{background:none;border:1px solid var(--rail-mut);color:var(--rail-ink);border-radius:4px;min-height:44px;font-size:.92rem;font-weight:500;padding:0 14px}
+.tool:hover{background:var(--rail-on)}
+main{min-width:0;width:100%;max-width:1240px;margin-inline:auto;padding:22px 40px 64px}
+section{margin-top:88px}
+section:first-of-type{margin-top:16px}
+h2{font-weight:800;font-size:1.75rem;line-height:1.15;letter-spacing:-.012em;scroll-margin-top:28px}
+h3{font-weight:700;font-size:1.18rem;line-height:1.3;scroll-margin-top:28px}
+.sub{color:var(--mut);max-width:62ch;margin-top:6px;font-size:.96rem}
+.note{color:var(--mut);font-size:.92rem;line-height:1.5;max-width:64ch}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+.presbar{display:none}
+html.pres .app{grid-template-columns:minmax(0,1fr);background:none}
+html.pres .rail{display:none}
+html.pres .ctl{display:flex;flex-direction:column}html.pres .askhint{order:1}html.pres .truth{order:2}
+html.pres main{max-width:1500px}
+html.pres .presbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
+.presbar b{font:800 1.2rem var(--d)}
+
+/* Açılış */
+.open{display:grid;grid-template-columns:minmax(0,1fr) 21.5rem;gap:0 36px;align-items:start}
+.open p{font-size:.95rem;line-height:1.5}
+.open>p{max-width:76ch}
+.warn{background:var(--warn);color:var(--warn-ink);padding:9px 14px;border-radius:4px;font-size:.9rem;line-height:1.4}
+
+/* Çalışma alanı */
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 21.5rem;gap:0 36px;margin-top:8px}
+.maptop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-size:.88rem;color:var(--mut);align-items:baseline}
+.cases{position:relative;height:44px;margin-top:2px}
+.cases button{position:absolute;top:0;width:44px;height:44px;margin-left:-22px;padding:0;background:none;border:0;display:grid;place-items:center;font-weight:700;font-size:.95rem}
+.cases button span{width:32px;height:32px;display:grid;place-items:center;border-radius:4px;border:1px solid var(--grey);background:var(--bg)}
+.cases button:hover span{background:var(--soft)}
+.cases button[aria-pressed=true] span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+svg text{font-family:var(--b);font-size:.82rem;fill:var(--mut);font-variant-numeric:tabular-nums}
+svg .zone{font:700 1.15rem var(--d);fill:var(--ink)}
+svg .lab{fill:var(--ink);font-weight:600}
+svg .key{fill:var(--ink);font-weight:700;font-size:.95rem}
+svg .halo{paint-order:stroke;stroke-width:5px;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.88rem;color:var(--mut);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--c);background:var(--t,var(--c));flex:none}
+.act{margin:-4px -10px 0;padding:4px 10px;border-radius:4px;font:800 2.7rem/1.05 var(--d);letter-spacing:-.022em;display:flex;align-items:center;gap:.28em}
+.dot{width:.42em;height:.42em;border-radius:50%;background:var(--c);flex:none}
+.prob{display:flex;align-items:baseline;gap:10px;margin-top:8px;line-height:1.25}
+.prob b{font:700 1.7rem/1 var(--d);letter-spacing:-.015em}
+.prob span{color:var(--mut);font-size:.9rem}
+.why{margin-top:10px;font-size:1.05rem;line-height:1.42}
+.sliders{margin-top:14px;padding-top:8px;border-top:1px solid var(--line)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;padding-top:7px;font-size:.95rem}
+.sl output{font-weight:700;font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/-1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--ink) var(--f,50%),var(--track) var(--f,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--ink) var(--f,50%),var(--track) var(--f,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;background:var(--ink);border:3px solid var(--bg);border-radius:50%}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--ink);border:3px solid var(--bg);border-radius:50%}
+.btn{border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:4px;padding:0 16px;font-weight:600;font-size:.95rem;min-height:44px}
+.btn.ghost{background:none;color:var(--ink)}
+.btn.ghost:hover{background:var(--soft)}
+.btn:disabled{background:var(--soft);color:var(--mut);border-color:var(--soft)}
+.btn.link{border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:0}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.ask{margin-top:10px}.askhint{font-size:.88rem;line-height:1.4;margin-top:8px}
+.truth{background:var(--soft);border-radius:4px;padding:10px 14px;margin-top:12px;font-size:.92rem;line-height:1.42}
+.truth p+p{margin-top:4px;color:var(--mut)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px 48px;margin-top:44px;align-items:start}
+.pair>*{min-width:0}
+.stack{display:grid;gap:44px;align-content:start}.stack>*{min-width:0}
+
+/* Çubuklar ve tablolar */
+.row{display:grid;grid-template-columns:8.6rem minmax(0,1fr) 4rem;gap:12px;align-items:center;min-height:34px;font-size:.96rem}
+.row>:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.row.best{font-weight:700}
+.bar{height:14px;background:var(--track);border-radius:0 4px 4px 0;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--c)}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums;margin-top:10px}
+th{font-weight:500;color:var(--mut);font-size:.88rem;text-align:left}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);line-height:1.35}
+thead th{border-bottom:1.5px solid var(--ink);vertical-align:bottom}
+tbody th{color:var(--ink);font-weight:600;font-size:.95rem}
+.n{text-align:right;white-space:nowrap}
+thead .n{white-space:normal}
+.hl>*{background:var(--soft);font-weight:700}
+.g{color:var(--mut);font-weight:400}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:4px;padding:2px 8px;font-size:.9rem;font-weight:600;background:var(--t);white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.k-ben{--c:var(--ben);--t:var(--ben-t)}.k-ref{--c:var(--ref);--t:var(--ref-t)}.k-mal{--c:var(--mal);--t:var(--mal-t)}
+.wi{display:grid;gap:8px;margin-top:14px}
+.wi .r{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:10px;align-items:center;font-size:.95rem}
+.wi .opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.wi .o{position:relative;align-content:center;display:grid;background:var(--t);border-radius:4px;padding:5px 2px;text-align:center;font-size:.86rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.wi .cur{outline:2px solid var(--ink);outline-offset:1px}
+.wi .chg{font-weight:700}
+.agentgrid{display:grid;gap:22px;margin-top:14px}
+.agentgrid table{table-layout:fixed}.agentgrid tr>:nth-child(1){width:2.8rem}.agentgrid tr>:nth-child(2){width:9.2rem}.agentgrid tr>:nth-child(4){width:5.4rem}.agentgrid .lock{color:var(--mut);font-size:.84rem;line-height:1.3;text-align:right}.agentgrid .g{font-size:.9rem}.agentgrid td{overflow-wrap:break-word}
+.agentgrid h4{font:600 .95rem var(--b)}
+
+/* Sonuçlar */
+.facts{display:grid;grid-template-columns:repeat(5,auto);gap:4px 28px;margin-top:20px;font-size:.92rem;line-height:1.4;justify-content:space-between}
+.facts dt{color:var(--mut);font-size:.86rem}.facts dd{font-weight:600}
+.claims{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.claims>div{background:var(--soft);border-radius:4px;padding:18px 20px}
+.claims h3{margin-bottom:6px}
+.axis{font-size:.88rem;color:var(--mut);margin:28px 0 4px}
+#mainTable{margin-top:28px}
+.tip{position:fixed;z-index:5;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:4px;padding:8px 12px;font-size:.88rem;line-height:1.4;max-width:260px}
+.tip b{display:block;font-size:1rem}
+.seg{display:inline-flex;flex-wrap:wrap}
+.seg button{border:1px solid var(--grey);background:none;min-height:44px;min-width:52px;padding:0 14px;margin-right:-1px;font-size:.95rem;font-weight:500;font-variant-numeric:tabular-nums}
+.seg button:first-child{border-radius:4px 0 0 4px}.seg button:last-child{border-radius:0 4px 4px 0}.seg button:only-child{border-radius:4px}
+.seg button:hover{background:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:22px}
+.filters>div{display:grid;gap:6px;font-size:.92rem;color:var(--mut)}.filters .seg{color:var(--ink)}
+#hvOut{margin-top:20px;max-width:760px}
+#hvOut .row{min-height:42px}
+.heat{table-layout:fixed;border-collapse:separate;border-spacing:4px;width:calc(100% + 8px);margin:12px -4px 0}
+.heat th,.heat td{border:0;padding:0;text-align:center;vertical-align:middle;line-height:1.5}
+.heat th{color:var(--mut);font-size:.88rem;font-weight:400;height:30px}
+.heat .rh{width:4.6rem;text-align:left}
+.heat .cell{border-radius:4px;height:48px;font-weight:600;background:var(--soft)}
+.heat .c-A2{background:var(--a2-t)}.heat .c-A3,.heat .c-A4{background:var(--bg);box-shadow:inset 0 0 0 1px var(--grey)}
+.heat .cell.dist{box-shadow:inset 0 0 0 3px var(--ink);font-weight:800}
+.split{display:flex;gap:2px;margin-top:22px;height:28px;max-width:940px}
+.split i{border-radius:4px;background:var(--c)}
+.parts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:10px 44px;margin-top:16px}
+.parts div{display:grid;grid-template-columns:14px auto;gap:0 9px;align-items:center}
+.parts b{font:700 1.7rem/1.1 var(--d)}.parts span{grid-column:2;color:var(--mut);font-size:.95rem}
+.s1{--c:var(--ink)}.s2{--c:var(--mut)}.s3{--c:var(--s3)}
+
+/* Okuma metni */
+.read{max-width:59ch;font-size:1.06rem;line-height:1.65}
+.read p+p{margin-top:.9em}
+.lims{margin-top:36px}
+.lims>h3{font-size:1.35rem;font-weight:800;padding-bottom:10px;border-bottom:1.5px solid var(--ink)}
+.lims .it{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:4px 44px;padding:22px 0;border-bottom:1px solid var(--line)}
+.lims .it:last-child{border-bottom:0}
+.lims h4{font-weight:700;font-size:1.12rem;line-height:1.35}
+footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem;display:grid;gap:8px;max-width:84ch;line-height:1.55}
+
+@media (max-width:73.6875em){
+.open{grid-template-columns:minmax(0,1fr);gap:12px}
+.bench{grid-template-columns:minmax(0,1fr);gap:22px}
+.panel{display:grid;grid-template-columns:1fr 1.2fr;gap:0 36px}.sliders{margin:0;padding:0;border:0}
+.facts{grid-template-columns:repeat(3,auto);gap:12px 28px}}
+@media (max-width:62.4375em){
+.app,html.pres .app{grid-template-columns:minmax(0,1fr);background:none}
+.rail{display:contents}
+.brand{background:var(--rail);color:var(--rail-ink);padding:22px max(20px,env(safe-area-inset-left)) 6px}
+.tools{background:var(--rail);margin:0;padding:12px max(20px,env(safe-area-inset-left)) 16px;display:flex;order:0}
+.nav{order:1;margin:0;position:sticky;top:0;z-index:4;background:var(--rail);display:flex;gap:2px;overflow-x:auto;padding:4px 12px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav::before,.nav::after{content:"";position:sticky;z-index:1;flex:none;width:56px;pointer-events:none;opacity:0}
+.nav::before{left:-12px;margin-right:-58px;background:linear-gradient(to left,transparent,var(--rail) 85%)}
+.nav::after{right:-12px;margin-left:-58px;background:linear-gradient(to right,transparent,var(--rail) 85%)}
+.nav.l::before,.nav.r::after{opacity:1}
+.nav a{white-space:nowrap;min-height:44px;padding:0 12px}.nav a:focus-visible{outline-offset:-3px}
+main{order:2;padding:20px max(20px,env(safe-area-inset-right)) 48px max(20px,env(safe-area-inset-left))}
+.tool:focus-visible,.nav a:focus-visible{outline-color:var(--rail-ink)}
+html.pres .brand,html.pres .nav,html.pres .tools{display:none}
+h2,h3{scroll-margin-top:72px}
+section{margin-top:68px}
+.lims .it{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:62.4375em){html.pres{font-size:103.125%}}
+@media (max-width:22.5em){.agentgrid th,.agentgrid td{padding-inline:3px}.presbar{flex-wrap:wrap}.tool,.btn{padding-inline:12px}}
+@media (max-width:43.75em){
+.agentgrid tr>:nth-child(1){width:2.4rem}.agentgrid tr>:nth-child(2){width:8.7rem}.agentgrid tr>:nth-child(4){width:4.5rem}
+.panel,.pair,.claims{grid-template-columns:minmax(0,1fr)}
+.pair{margin-top:36px}
+.act{font-size:2.5rem}
+.sliders{margin-top:14px;padding-top:8px;border-top:1px solid var(--line)}
+.sl input{height:40px}
+.facts{grid-template-columns:auto minmax(0,1fr);gap:5px 16px;justify-content:start}
+.facts div{display:contents}
+.wi .r{grid-template-columns:minmax(0,1fr);gap:3px}.wi{gap:12px}
+.row{grid-template-columns:7.6rem minmax(0,1fr) 3.4rem;gap:10px}
+th,td{padding-inline:6px}
+.parts{grid-template-columns:minmax(0,1fr)}
+#mainTable thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#mainTable,#mainTable tbody{display:block}
+#mainTable tr{display:grid;grid-template-columns:44px 1fr 1.15fr 1fr;gap:1px 6px;padding:12px 10px;border-bottom:1px solid var(--line)}
+#mainTable tbody tr>*{border:0;padding:0;text-align:left;white-space:normal;background:none}
+#mainTable tr.hl{background:var(--soft)}
+#mainTable .w{grid-column:2/-1}#mainTable .c1{grid-column:2}
+#mainTable .c::before{content:attr(data-l);display:block;color:var(--mut);font-size:.84rem;font-weight:400}}
+
+@media (max-width:19em){table{font-size:.8rem}th,tbody th,.agentgrid .g{font-size:.78rem}th,td{padding-inline:2px}.pill{font-size:.76rem;padding-inline:5px}.agentgrid tr>:nth-child(1){width:1.8rem}.agentgrid tr>:nth-child(2){width:7rem}.agentgrid tr>:nth-child(4){width:3.6rem}.agentgrid .lock{font-size:.72rem}}
+/* Yazdırma: beforeprint sayfayı A4 metin genişliğine alıp grafikleri o genişlikte yeniden çizer. */
+@page{size:A4;margin:12mm}
+html.print{--bg:#fff;font-size:14px;scroll-behavior:auto}
+html.print .app{grid-template-columns:minmax(0,1fr);background:none;width:186mm}
+html.print .rail,html.print .skip,html.print .tip,html.print .presbar button,html.print .btnrow,html.print .askhint,html.print input[type=range],html.print .seg button[aria-pressed=false]{display:none}
+html.print .presbar{display:flex;margin-bottom:10px}
+html.print main{max-width:none;padding:0}
+html.print section{margin-top:44px}html.print section:first-of-type{margin-top:14px}
+html.print .open,html.print .bench,html.print .pair{grid-template-columns:minmax(0,1fr)}
+html.print .open,html.print .bench{gap:14px}html.print .pair,html.print .stack{gap:28px}
+html.print .panel{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}html.print .sliders{margin:0;padding:0;border:0}
+html.print .facts{grid-template-columns:repeat(3,auto);gap:10px 28px}
+html.print .seg button[aria-pressed=true]{border:0;padding:0;min-height:0;min-width:0;background:none;color:var(--ink);font-weight:700}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#map svg,#plane svg,#degChart svg{width:100%;height:auto}
+h2,h3,h4,.axis{break-after:avoid}
+tr,.bench,.panel,.claims,.facts,.wi .r,.row,#risks,.heat,.parts,.lims .it,#plane,#degChart,#hvOut,.agentgrid>div{break-inside:avoid}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<div class="topbar">
-<span class="eyebrow">BİL4111 Yapay Zeka · Grup 6 · Final demosu</span>
-<nav aria-label="Bölümler">
-<a href="#lab-h">Vaka laboratuvarı</a><a href="#res-h">Sonuçlar</a><a href="#hv-h">Havale dengesi</a><a href="#var-h">Maliyet değişince</a><a href="#deg-h">Sensör</a><a href="#cf-h">Neden havale</a><a href="#lim-h">Sınırlar</a>
-<button class="tgl" id="presBtn" type="button" aria-pressed="false">Sunum modu</button>
+<a class="skip" href="#lab-h">İçeriğe geç</a>
+<div class="app">
+<div class="rail">
+<div class="brand">
+<h1>NoduleBN<span>Belirsizlik altında karar veren nodül ajanı</span></h1>
+<p class="course">BİL4111 Yapay Zeka, Grup 6, Final demosu</p>
+</div>
+<nav class="nav" id="nav" aria-label="Bölümler">
+<a href="#lab-h">Vaka laboratuvarı</a><a href="#res-h">Sonuçlar</a><a href="#hv-h">Havale dengesi</a><a href="#var-h">Maliyet değişince</a><a href="#deg-h">Sensör</a><a href="#cfs-h">Neden havale</a><a href="#lim-h">Sınırlar</a>
 </nav>
+<div class="tools"><button class="tool" id="themeBtn" type="button"></button><button class="tool" id="presBtn" type="button" aria-pressed="false">Sunum modu</button></div>
 </div>
-<h1>NoduleBN: belirsizlik altında karar veren nodül ajanı</h1>
+<main>
+<div class="presbar"><b>NoduleBN</b><button class="btn ghost" id="presOff" type="button">Sunum modundan çık</button></div>
+<div class="open">
 <p>Ajan, BT görüntüsünden çıkardığı bulgularla nodülün kötü huylu olma olasılığını hesaplar, sonra beklenen kaybı en düşük eylemi seçer: <b>iyi huylu de</b>, <b>kötü huylu de</b>, <b>okuyucuya bir bulgu sor</b> ya da <b>vakayı uzmana havale et</b>. Aşağıdaki vakalar ve tablolar projenin gerçek çıktılarından alındı.</p>
-<div class="warn"><b>Araştırma prototipi.</b> Klinik karar aracı değildir. Maliyetler (kaçırma 10, yanlış alarm 1, havale 0,4, soru 0,05) varsayımdır; kaydırıcılarla değiştirebilirsiniz.</div>
-<div class="chips">
-<span class="chip">Veri: <b>LIDC-IDRI</b></span>
-<span class="chip">1093 nodül · 582 hasta · <b>3394 bölüm</b> (vaka × dışarıda bırakılan okuyucu)</span>
-<span class="chip">Değerlendirme: <b>5 katlı, hasta düzeyinde</b></span>
-<span class="chip">Güven aralığı: <b>%95 bootstrap</b></span>
-<span class="chip">Sonuçlar: <b>v1.0-final</b></span>
+<p class="warn"><b>Araştırma prototipi. Klinik karar aracı değildir.</b> Maliyetler (kaçırma 10, yanlış alarm 1, havale 0,4, soru 0,05) varsayımdır; kaydırıcılarla değiştirebilirsiniz.</p>
 </div>
-</header>
 
 <section aria-labelledby="lab-h">
-<div>
 <h2 id="lab-h">Vaka laboratuvarı</h2>
-<p class="note">Vakalar başarı ve hata katmanlarından seçilmiş örneklerdir (hata vakaları da dahil); sonuç değildir. Gerçek sonuçlar sonraki bölümlerde.</p>
-</div>
-<div class="tabs" id="caseTabs" role="group" aria-label="Vaka seçimi"></div>
-<div class="panel lab">
+<div class="bench">
 <div>
-<div>
-<div class="eyebrow" id="cPatient"></div>
-<p class="stratum" id="cStratum"></p>
-</div>
-<div class="scroll">
-<table>
-<thead><tr><th>Bulgu</th><th>CNN'in gördüğü</th><th>Okuyucu cevabı</th></tr></thead>
-<tbody id="binTable"></tbody>
-</table>
-</div>
-<p class="note">Okuyucu cevabı yalnızca ajan o bulguyu sorarsa açılır. Gerçek etiket ajana hiç verilmez.</p>
-</div>
-<div>
-<div>
-<div class="eyebrow">İnanç: P(kötü huylu | kanıt)</div>
-<div class="pbig"><span class="v" id="pVal"></span><span class="note" id="pSrc"></span></div>
-<div class="meter"><i id="pMeter"></i></div>
-</div>
-<div class="sliders">
-<div class="sl"><label for="sFn">Kaçırma maliyeti c<sub>FN</sub></label><input type="range" id="sFn" min="1" max="30" step="1" value="10"><output id="oFn"></output></div>
-<div class="sl"><label for="sH">Havale maliyeti c<sub>h</sub></label><input type="range" id="sH" min="0.05" max="0.95" step="0.05" value="0.4"><output id="oH"></output></div>
-<div class="sl"><label for="sQ">Soru maliyeti c<sub>q</sub></label><input type="range" id="sQ" min="0.005" max="0.2" step="0.005" value="0.05"><output id="oQ"></output></div>
-<p class="note">Yanlış alarm maliyeti 1 olarak sabit. Varsayılanlar: c<sub>FN</sub>=10, c<sub>h</sub>=0,4, c<sub>q</sub>=0,05.</p>
-</div>
-<div class="risks" id="risks"></div>
-<div class="decision" id="decision"></div>
-<div>
-<h3>Soru sormanın değeri (tek adım, A3)</h3>
-<div class="scroll">
-<table>
-<thead><tr><th>Bulgu</th><th class="num">Beklenen kayıp düşüşü</th><th class="num">Net değer (− c<sub>q</sub>)</th></tr></thead>
-<tbody id="voiTable"></tbody>
-</table>
-</div>
-</div>
-<div class="btnrow">
-<button class="btn" id="askBtn" type="button"></button>
-<button class="btn ghost" id="truthBtn" type="button">Gerçeği göster</button>
-<button class="btn ghost" id="resetBtn" type="button">Vakayı sıfırla</button>
-<button class="btn ghost" id="defBtn" type="button">Varsayılan maliyetler</button>
-</div>
-<div class="truth" id="truthBox" hidden></div>
-</div>
-</div>
-<div class="panel" id="cf-h">
-<h3>Neden bu karar? Tek bulgu değişse</h3>
-<p class="note" style="margin-block:4px 10px">Her satırda o bulgu 1/5–5/5 (ya da yok/var) olsaydı, CNN'in diğer bulgularıyla birlikte kötü huylu olasılığı ne olurdu ve karar ne olurdu (yukarıdaki maliyetlerle). Siyah çerçeve CNN'in gördüğü değer; kalın yazı kararı değiştirenler. Bu, model girdisi üzerine bir &quot;ya şöyle olsaydı&quot; analizidir; klinik ya da nedensel bir iddia değildir.</p>
-<div class="wi" id="whatif"></div>
-<div class="chips" style="margin-top:10px"><span class="chip"><b style="color:var(--ben)">■</b> iyi huylu de</span><span class="chip"><b style="color:var(--ref)">■</b> havale</span><span class="chip"><b style="color:var(--mal)">■</b> kötü huylu de</span></div>
+<div class="maptop"><span id="caseHint">Vaka seçin (olasılık sırasıyla)</span><span id="cPatient"></span></div>
+<div class="cases" id="caseTabs" role="group" aria-labelledby="caseHint"></div>
+<div id="map"></div>
+<div class="legend"><span><i class="sw k-ben"></i>İyi huylu de</span><span><i class="sw k-ref"></i>Havale et</span><span><i class="sw k-mal"></i>Kötü huylu de</span></div>
+<p class="note" id="mapNote" style="margin-top:8px"></p>
 </div>
 <div class="panel">
+<div aria-live="polite">
+<p class="act" id="act"></p>
+<p class="prob"><b id="pVal"></b><span>kötü huylu olma olasılığı, <span id="pSrc"></span></span></p>
+<p class="why" id="why"></p>
+</div>
+<div class="ctl">
+<div class="sliders">
+<div class="sl"><label for="sFn">Kaçırma maliyeti c<sub>FN</sub></label><output id="oFn" for="sFn"></output><input type="range" id="sFn" min="1" max="30" step="1" value="10"></div>
+<div class="sl"><label for="sH">Havale maliyeti c<sub>h</sub></label><output id="oH" for="sH"></output><input type="range" id="sH" min="0.05" max="0.95" step="0.05" value="0.4"></div>
+<div class="sl"><label for="sQ">Soru maliyeti c<sub>q</sub></label><output id="oQ" for="sQ"></output><input type="range" id="sQ" min="0.005" max="0.2" step="0.005" value="0.05"></div>
+</div>
+<div class="btnrow ask"><button class="btn" id="askBtn" type="button"></button><button class="btn link" id="defBtn" type="button">Varsayılan maliyetler</button></div>
+<p class="note askhint" id="askHint" hidden>Hiçbir sorunun net değeri pozitif değil. Soru maliyeti düşerse sormak değer kazanabilir; örneğin Vaka 4'te 0,01'i deneyin.</p>
+<div class="btnrow" style="margin-top:12px"><button class="btn ghost" id="truthBtn" type="button" aria-controls="truthBox">Gerçeği göster</button><button class="btn ghost" id="resetBtn" type="button">Vakayı sıfırla</button></div>
+<div class="truth" id="truthBox" role="status" hidden></div>
+</div>
+</div>
+</div>
+<p class="note" style="margin-top:14px">Vakalar başarı ve hata katmanlarından seçilmiş örneklerdir (hata vakaları da dahil); sonuç değildir. Gerçek sonuçlar sonraki bölümlerde.</p>
+
+<div class="pair"><div class="stack">
+<div>
+<h3>Üç eylemin beklenen kaybı</h3>
+<div id="risks" style="margin-top:12px"></div>
+<p class="note" id="thr" style="margin-top:10px"></p>
+<p class="note" style="margin-top:6px">Yanlış alarm maliyeti 1 olarak sabit. Varsayılanlar: c<sub>FN</sub>=10, c<sub>h</sub>=0,4, c<sub>q</sub>=0,05.</p>
+</div>
+<div>
+<h3>Soru sormanın değeri (tek adım, A3)</h3>
+<table><thead><tr><th scope="col">Bulgu</th><th scope="col" class="n">Beklenen kayıp düşüşü</th><th scope="col" class="n">Net değer <span style="white-space:nowrap">(− c<sub>q</sub>)</span></th></tr></thead><tbody id="voiTable"></tbody></table>
+<p class="note" id="askNote" style="margin-top:10px"></p>
+</div>
+</div><div class="stack">
+<div>
+<h3>Bulgular</h3>
+<table><thead><tr><th scope="col">Bulgu</th><th scope="col">CNN'in gördüğü</th><th scope="col">Okuyucu cevabı</th></tr></thead><tbody id="binTable"></tbody></table>
+<p class="note" style="margin-top:10px">Okuyucu cevabı yalnızca ajan o bulguyu sorarsa açılır. Gerçek etiket ajana hiç verilmez.</p>
+</div>
+<div>
 <h3>Projede kayıtlı ajan kararları (bu vaka)</h3>
-<p class="note" style="margin-block:4px 10px">Kaydırıcılardan bağımsız. Koşulardan dışa aktarılan gerçek kararlar.</p>
+<p class="note" style="margin-top:6px">Kaydırıcılardan bağımsız. Koşulardan dışa aktarılan gerçek kararlar. Son sütun kayıp. A2: CNN ve Bayes ağı, soru sormaz. A3: tek sorunun değerine bakar. A4: en çok üç soru ileriye bakar.</p>
 <div class="agentgrid" id="agentGrid"></div>
+</div>
+</div></div>
+<div style="margin-top:52px;max-width:820px">
+<h3 id="cf-h">Neden bu karar? Tek bulgu değişse</h3>
+<p class="note" style="margin-top:6px">Her satırda o bulgu 1/5–5/5 (ya da yok/var) olsaydı, CNN'in diğer bulgularıyla birlikte kötü huylu olasılığı ne olurdu ve karar ne olurdu (yukarıdaki maliyetlerle). Çerçeveli hücre CNN'in gördüğü değer; kalın yazı kararı değiştirenler. Bu, model girdisi üzerine bir "ya şöyle olsaydı" analizidir; klinik ya da nedensel bir iddia değildir.</p>
+<div class="wi" id="whatif"></div>
+<div class="legend" style="margin-top:14px"><span><i class="sw k-ben"></i>İyi huylu de</span><span><i class="sw k-ref"></i>Havale et</span><span><i class="sw k-mal"></i>Kötü huylu de</span></div>
 </div>
 </section>
 
 <section aria-labelledby="res-h">
-<div>
 <h2 id="res-h">Gerçek sonuçlar: varsayılan maliyetler</h2>
-<p class="note">c<sub>FN</sub>=10, c<sub>q</sub>=0,05, c<sub>h</sub>=0,4. Bölüm başına ortalama kayıp; küçük olan iyi. Köşeli parantez %95 güven aralığı. A6 (sabit boyut kuralı) ve A7 (yalnız çap, lojistik model) taban çizgileridir; A7 aynı katlar ve aynı eşiklerle çalıştı.</p>
+<p class="sub">c<sub>FN</sub>=10, c<sub>q</sub>=0,05, c<sub>h</sub>=0,4. Bölüm başına ortalama kayıp; küçük olan iyi. Köşeli parantez %95 güven aralığı. A6 (sabit boyut kuralı) ve A7 (yalnız çap, lojistik model) taban çizgileridir; A7 aynı katlar ve aynı eşiklerle çalıştı.</p>
+<div class="claims">
+<div><h3>A2'nin daha iyi olduğunu gösteremedik</h3><p>A2 (CNN + Bayes ağı) kaybı <b>0,3264</b> [0,314–0,340], A7 (yalnız çap) kaybı <b>0,3065</b> [0,287–0,329]. A2 − A7 = <b>+0,020</b> [−0,0004; +0,038].</p></div>
+<div><h3>FN = 0 bir başarı değil, bir tasarım sonucu</h3><p>A2 bu ayarda hiçbir vakaya "iyi huylu" demiyor ve vakaların <b>%75,5</b>'ini havale ediyor; bu yüzden FN = 0.</p></div>
 </div>
-<div class="stats">
-<div class="stat"><span class="big">0,326</span><span class="lbl">A2 (CNN + Bayes ağı) kaybı [0,314–0,340]</span></div>
-<div class="stat am"><span class="big">0,307</span><span class="lbl">A7 (yalnız çap) kaybı [0,287–0,329]</span></div>
-<div class="stat"><span class="big">+0,020</span><span class="lbl">A2 − A7 [−0,0004; +0,038]: A2'nin daha iyi olduğunu gösteremedik</span></div>
-<div class="stat"><span class="big">%75,5</span><span class="lbl">A2 havale oranı; &quot;iyi huylu&quot; demiyor, bu yüzden FN = 0</span></div>
-</div>
-<div class="panel scroll">
-<table id="mainTable">
-<thead><tr><th>Ajan</th><th>Tür</th><th class="num">Ortalama kayıp</th><th style="width:28%"></th><th class="num">Kaçırma (FN)</th><th class="num">Yanlış alarm (FP)</th><th class="num">Havale</th></tr></thead>
-<tbody></tbody>
-</table>
-</div>
+<dl class="facts"><div><dt>Veri</dt><dd>LIDC-IDRI</dd></div><div><dt>Kapsam</dt><dd>1093 nodül, 582 hasta, 3394 bölüm<br><span class="g">vaka × dışarıda bırakılan okuyucu</span></dd></div><div><dt>Değerlendirme</dt><dd>5 katlı, hasta düzeyinde</dd></div><div><dt>Güven aralığı</dt><dd>%95 bootstrap</dd></div><div><dt>Sonuçlar</dt><dd>v1.0-final</dd></div></dl>
+<p class="axis">Ortalama kayıp ve %95 güven aralığı, havale oranına göre</p>
+<div id="plane"></div>
+<p class="note" style="margin-top:6px">A1 ve R<sub>thr</sub> aynı yerde (%0 havale); okunabilsin diye yana kaydırıldı.</p>
+<table id="mainTable" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Ajan</th><th role="columnheader">Tür</th><th role="columnheader" class="n">Ortalama kayıp [%95 GA]</th><th role="columnheader" class="n">Kaçırma (FN)</th><th role="columnheader" class="n">Yanlış alarm (FP)</th><th role="columnheader" class="n">Havale</th></tr></thead><tbody role="rowgroup"></tbody></table>
 </section>
 
 <section aria-labelledby="hv-h">
-<div>
 <h2 id="hv-h">Havale dengesi: kimseyi kaçırmamanın bedeli</h2>
-<p class="note">A2'nin FN = 0 sonucu, hiçbir vakaya &quot;iyi huylu&quot; dememesinden gelir. Havaleyi azaltmak bedelsiz değildir: ya kaçırılan kanser ya da yanlış alarm artar. 3394 bölüm üzerinde A2.</p>
-</div>
-<div class="panel hv">
-<div class="tabs" id="hvH" role="group" aria-label="Havale maliyeti"></div>
-<div class="tabs" id="hvF" role="group" aria-label="Kaçırma maliyeti"></div>
-<div id="hvOut"></div>
-</div>
+<p class="sub">A2'nin FN = 0 sonucu, hiçbir vakaya "iyi huylu" dememesinden gelir. Havaleyi azaltmak bedelsiz değildir: ya kaçırılan kanser ya da yanlış alarm artar. 3394 bölüm üzerinde A2.</p>
+<div class="filters"><div><span id="hvHl">Havale maliyeti c<sub>h</sub></span><div class="seg" id="hvH" role="group" aria-labelledby="hvHl"></div></div><div><span id="hvFl">Kaçırma maliyeti c<sub>FN</sub></span><div class="seg" id="hvF" role="group" aria-labelledby="hvFl"></div></div></div>
+<div id="hvOut" aria-live="polite"></div>
 </section>
 
 <section aria-labelledby="var-h">
 <h2 id="var-h">Maliyet değişince ne oluyor?</h2>
-<div class="grid2">
-<div class="panel">
-<h3>Kazanan ajan haritası</h3>
-<p class="note" style="margin-block:4px 10px">Her hücre o maliyet ayarında en düşük kaybı veren ajan (A6 ve A7 bu haritada yok). Kalın çerçeve: koşu çıktısındaki &quot;distinct&quot; bayrağı 1 olan hücre (yalnız c<sub>h</sub>=0,7, c<sub>FN</sub>=3). Bu haritadaki farklar çoğunlukla küçüktür; bir hücrede A3 ya da A4'ün kazanması kanıt değil, ayırt edilemez farklardır.</p>
-<div class="tabs" id="heatTabs" role="group" aria-label="Havale maliyeti"></div>
-<div class="heat" id="heat" style="margin-top:12px"></div>
+<div class="pair" style="margin-top:22px">
+<div>
+<h3 id="heat-h">Kazanan ajan haritası</h3>
+<p class="note" style="margin-top:6px">Her hücre o maliyet ayarında en düşük kaybı veren ajan (A6 ve A7 bu haritada yok). Kalın çerçeve: farkı koşu çıktısında ayırt edilebilir işaretlenen hücreler; yalnız c<sub>h</sub>=0,7 ve c<sub>FN</sub>=3 satırında var. Bu haritadaki farklar çoğunlukla küçüktür; bir hücrede A3 ya da A4'ün kazanması kanıt değil, ayırt edilemez farklardır.</p>
+<div class="filters"><div><span id="heatl">Havale maliyeti c<sub>h</sub></span><div class="seg" id="heatTabs" role="group" aria-labelledby="heatl"></div></div></div>
+<table class="heat" id="heat" aria-labelledby="heat-h"></table>
 </div>
-<div class="panel">
+<div>
 <h3>Havale oranı, havale maliyetine göre</h3>
-<p class="note" style="margin-block:4px 10px">Havale ucuzladıkça ajan daha çok havale eder. Kitaptaki fayda tabanlı ajanın beklenen davranışı.</p>
-<div class="scroll"><table id="refTable"><thead><tr><th>c<sub>h</sub></th><th>Ajan</th><th class="num">Havale</th><th class="num">Kayıp</th></tr></thead><tbody></tbody></table></div>
+<p class="note" style="margin-top:6px">Havale ucuzladıkça ajan daha çok havale eder. Kitaptaki fayda tabanlı ajanın beklenen davranışı.</p>
+<table id="refTable"><thead><tr><th scope="col">c<sub>h</sub></th><th scope="col">Ajan</th><th scope="col" class="n">Havale</th><th scope="col" class="n">Kayıp</th></tr></thead><tbody></tbody></table>
 </div>
 </div>
 </section>
 
 <section aria-labelledby="deg-h">
-<div>
 <h2 id="deg-h">Sensör zayıfladıkça ne oluyor?</h2>
-<p class="note">CNN'in yedi bulgusunun her biri λ olasılıkla rastgele bir değerle değiştirildi; ajanın sensör modeli de buna göre güncellendi. c<sub>FN</sub>=10, c<sub>h</sub>=0,4. Bozulma bir simülasyondur. Bu 22 Ekim koşusundan alınmıştır; λ=1,0 ve A0/A1 bu koşuda yok.</p>
-</div>
-<div class="grid2">
-<div class="panel">
-<h3>Ortalama kayıp, ucuz soru (c<sub>q</sub>=0,01)</h3>
-<div id="degChart" style="margin-top:8px"></div>
-<div class="chips" id="degLegend" style="margin-top:8px"></div>
-</div>
-<div class="panel scroll">
-<h3>Ucuz soruda fark (ajan − A2)</h3>
-<table id="degTable" style="margin-top:8px"><thead><tr><th>λ</th><th>c<sub>q</sub></th><th class="num">A2 kaybı</th><th class="num">A3 − A2</th><th class="num">A4 − A2</th></tr></thead><tbody></tbody></table>
-<p class="note" style="margin-top:8px">Negatif = soru soran ajan daha düşük kayıpta. Güven aralığı yok; fark ayrıca test edilmedi.</p>
-</div>
+<p class="sub">CNN'in yedi bulgusunun her biri λ olasılıkla rastgele bir değerle değiştirildi; ajanın sensör modeli de buna göre güncellendi. c<sub>FN</sub>=10, c<sub>h</sub>=0,4. Bozulma bir simülasyondur. Bu 22 Ekim koşusundan alınmıştır; λ=1,0 ve A0/A1 bu koşuda yok.</p>
+<div class="pair" style="margin-top:28px">
+<div><h3>Ortalama kayıp, ucuz soru (c<sub>q</sub>=0,01)</h3><div id="degChart" style="margin-top:12px"></div><div class="legend" id="degLegend"></div></div>
+<div><h3>Ucuz soruda fark (ajan − A2)</h3>
+<table id="degTable"><thead><tr><th scope="col">λ</th><th scope="col">c<sub>q</sub></th><th scope="col" class="n">A2 kaybı</th><th scope="col" class="n">A3 − A2</th><th scope="col" class="n">A4 − A2</th></tr></thead><tbody></tbody></table>
+<p class="note" style="margin-top:10px">Negatif = soru soran ajan daha düşük kayıpta. Güven aralığı yok; fark ayrıca test edilmedi.</p></div>
 </div>
 </section>
 
 <section aria-labelledby="cfs-h">
-<div>
-<h2 id="cfs-h">&quot;Neden havale?&quot; tüm havaleler için</h2>
-<p class="note">Karar verildikten sonra bulgular tek tek değiştirilip kararın dönüp dönmediğine bakıldı. Karar kendisi değişmez (3394/3394 aynı); yalnızca açıklama üretilir.</p>
+<h2 id="cfs-h">"Neden havale?" tüm havaleler için</h2>
+<p class="sub">Karar verildikten sonra bulgular tek tek değiştirilip kararın dönüp dönmediğine bakıldı. Karar kendisi değişmez (3394/3394 aynı); yalnızca açıklama üretilir.</p>
+<h3 style="margin-top:26px">2562 havale edilen bölüm</h3>
+<div class="split" aria-hidden="true" style="margin-top:12px"><i class="s1" style="flex:1258"></i><i class="s2" style="flex:1117"></i><i class="s3" style="flex:187"></i></div>
+<div class="parts"><div><i class="sw s1"></i><b>1258</b><span>bir bulguyla karara döner</span></div><div><i class="sw s2"></i><b>1117</b><span>iki bulgu gerekir</span></div><div><i class="sw s3"></i><b>187</b><span>bu yöntemle döndürülemez</span></div></div>
+<div class="read" style="margin-top:28px">
+<p>Dönen havalelerin hepsi "kötü huylu"ya gider; "iyi huylu"ya dönen yok. 832 "kötü huylu" kararın 785'i tek bir bulgu değişince havaleye düşer.</p>
+<p>Havale kararını en sık çeviren bulgular: spikülasyon (1102), belirginlik (1034), lobülasyon (726).</p>
+<p><b>Bu bir model girdisi üzerine açıklamadır; klinik ya da nedensel iddia değildir.</b></p>
 </div>
-<div class="stats">
-<div class="stat"><span class="big">2562</span><span class="lbl">havale edilen bölüm</span></div>
-<div class="stat"><span class="big">1258</span><span class="lbl">bir bulguyla karara döner</span></div>
-<div class="stat"><span class="big">1117</span><span class="lbl">iki bulgu gerekir</span></div>
-<div class="stat am"><span class="big">187</span><span class="lbl">bu yöntemle döndürülemez</span></div>
-</div>
-<div class="panel"><ul class="findings">
-<li><span class="mk pos">+</span><span>Dönen havalelerin hepsi &quot;kötü huylu&quot;ya gider; &quot;iyi huylu&quot;ya dönen yok. 832 &quot;kötü huylu&quot; kararın 785'i tek bir bulgu değişince havaleye düşer.</span></li>
-<li><span class="mk pos">+</span><span>Havale kararını en sık çeviren bulgular: spikülasyon (1102), belirginlik (1034), lobülasyon (726).</span></li>
-<li><span class="mk neg">−</span><span>Bu bir model girdisi üzerine açıklamadır; klinik ya da nedensel iddia değildir.</span></li>
-</ul></div>
 </section>
 
 <section aria-labelledby="lim-h">
-<div>
 <h2 id="lim-h">Ne gösterdik, ne gösteremedik</h2>
-<p class="note">Sunumdaki aynı dürüstlük listesi.</p>
+<div class="lims"><h3>Gösterdiğimiz</h3>
+<div class="it"><h4>A2, A1'den ve A6'dan belirgin daha düşük kayıp veriyor</h4><p class="read">A2 (CNN + Bayes ağı), CNN eşiğinden (A1) ve sabit boyut kuralından (A6) belirgin daha düşük kayıp veriyor: A2 − A1 = −0,116, A2 − A6 = −0,340. Hep havale eden A0'dan (0,4000) da düşük.</p></div>
 </div>
-<div class="panel">
-<ul class="findings">
-<li><span class="mk pos">+</span><span>A2 (CNN + Bayes ağı), CNN eşiğinden (A1) ve sabit boyut kuralından (A6) belirgin daha düşük kayıp veriyor: A2 − A1 = −0,116, A2 − A6 = −0,340. Hep havale eden A0'dan (0,400) da düşük.</span></li>
-<li><span class="mk neg">−</span><span><b>Yalnız çap kullanan lojistik model (A7) A2'den ayırt edilemiyor.</b> A2 − A7 = +0,020 [−0,0004; +0,038]. 12 maliyet hücresinde A2 hiçbirinde A7'den anlamlı iyi değil (A2 daha iyi 0, A7 daha iyi 1, ayırt edilemez 11). Çapın tek başına AUC'si 0,888, A2'ninki 0,893 (fark +0,005 [−0,021; +0,033]).</span></li>
-<li><span class="mk neg">−</span><span><b>FN = 0 bir başarı değil, bir tasarım sonucu.</b> A2 bu ayarda hiçbir vakaya &quot;iyi huylu&quot; demiyor ve vakaların %75,5'ini havale ediyor.</span></li>
-<li><span class="mk neg">−</span><span><b>Kalibrasyon:</b> A2 posterior'u AUC 0,893 [0,871–0,913], Brier 0,140, ECE 0,091 (972 etiketli nodül, 539 hasta). En düşük olasılık kutusunda ortalama tahmin 0,091, gözlenen oran 1/98 nodül (kesin GA 0,000–0,056): model düşük olasılıklarda fazla temkinli. Yalnız-çap modelinde ECE 0,014. Brier ve ECE için güven aralığı hesaplanmadı.</span></li>
-<li><span class="mk neg">−</span><span><b>Kendi hatamız:</b> hata analizi sırasında 1176 BT yamasından 24'ünün tamamen boş olduğunu (tüm vokseller −1000 HU) bulduk: 19 nodül, 71 bölüm, 11 hasta. Nedeni doğrulanmadı. Düzeltmedik, çünkü sonuçlar dondurulmuştu. Bu yamalar çıkarılınca A2 0,3280, A7 0,3045; sıralama değişmedi.</span></li>
-<li><span class="mk neg">−</span><span><b>Etiket eşiği duyarlılığı:</b> eşik &gt; 2,5 olunca A2 kaybı 0,3167 (FP 50), ≥ 3,5 olunca 0,3488 (FP 159).</span></li>
-<li><span class="mk neg">−</span><span>Varsayılan soru maliyetinde (c<sub>q</sub>=0,05) A3 ve A4 neredeyse hiç soru sormuyor ve A2 ile aynı sonucu veriyor. Soru ucuzken (0,01) ve sensör bozuldukça kayıp düşüyor; &quot;kazanç λ ile artıyor&quot; bir gözlemdir, ayrıca test edilmedi.</span></li>
-<li><span class="mk neg">−</span><span>A5 (gerçek bulguları bilen) bir referanstır, üst sınır değildir; bazı ayarlarda A2'den kötü. Tek veri seti, dış doğrulama yok.</span></li>
-</ul>
+<div class="lims"><h3>Gösteremediğimiz ve sınırlar</h3>
+<div class="it"><h4>Yalnız çap kullanan lojistik model (A7) A2'den ayırt edilemiyor</h4><div class="read"><p>A2 − A7 = +0,020 [−0,0004; +0,038]. 12 maliyet hücresinde A2 hiçbirinde A7'den anlamlı iyi değil (A2 daha iyi 0, A7 daha iyi 1, ayırt edilemez 11).</p><p>Çapın tek başına AUC'si 0,888, A2'ninki 0,893 (fark +0,005 [−0,021; +0,033]).</p></div></div>
+<div class="it"><h4>FN = 0 bir başarı değil, bir tasarım sonucu</h4><p class="read">A2 bu ayarda hiçbir vakaya "iyi huylu" demiyor ve vakaların %75,5'ini havale ediyor.</p></div>
+<div class="it"><h4>Kalibrasyon</h4><div class="read"><p>A2 posterior'u AUC 0,893 [0,871–0,913], Brier 0,140, ECE 0,091 (972 etiketli nodül, 539 hasta). En düşük olasılık kutusunda ortalama tahmin 0,091, gözlenen oran 1/98 nodül (kesin GA 0,000–0,056): model düşük olasılıklarda fazla temkinli.</p><p>Yalnız-çap modelinde ECE 0,014. Brier ve ECE için güven aralığı hesaplanmadı.</p></div></div>
+<div class="it"><h4>Kendi hatamız: boş yamalar</h4><div class="read"><p>Hata analizi sırasında 1176 BT yamasından 24'ünün tamamen boş olduğunu (tüm vokseller −1000 HU) bulduk: 19 nodül, 71 bölüm, 11 hasta. Nedeni doğrulanmadı. Düzeltmedik, çünkü sonuçlar dondurulmuştu.</p><p>Bu yamalar çıkarılınca A2 0,3280, A7 0,3045; sıralama değişmedi.</p></div></div>
+<div class="it"><h4>Etiket eşiği duyarlılığı</h4><p class="read">Eşik &gt; 2,5 olunca A2 kaybı 0,3167 (FP 50), ≥&nbsp;3,5 olunca 0,3488 (FP 159).</p></div>
+<div class="it"><h4>Soru sormanın kazancı</h4><p class="read">Varsayılan soru maliyetinde (c<sub>q</sub>=0,05) A3 ve A4 neredeyse hiç soru sormuyor ve A2 ile aynı sonucu veriyor. Soru ucuzken (0,01) soru soran ajanların kaybı A2'den düşük. Bu fark A4'te λ büyüdükçe artıyor; A3'te önce artıyor, λ=0,75'te azalıyor. Bu bir gözlemdir, ayrıca test edilmedi.</p></div>
+<div class="it"><h4>A5 üst sınır değildir</h4><p class="read">A5 (gerçek bulguları bilen) bir referanstır, üst sınır değildir; bazı ayarlarda A2'den kötü.</p></div>
+<div class="it"><h4>Tek veri seti</h4><p class="read">Tek veri seti, dış doğrulama yok.</p></div>
 </div>
 </section>
 
@@ -315,18 +445,19 @@ footer{font-size:.8rem;color:var(--muted);display:grid;gap:6px;max-width:80ch}
 <p>Veri: LIDC-IDRI (Armato ve ark., Medical Physics, 2011; TCIA, DOI 10.7937/K9/TCIA.2015.LO9QL9SX), Creative Commons Attribution 3.0 lisansıyla; çap bilgisi için LUNA16 (CC BY 4.0). Veri yükleme öncesinde anonimleştirilmiştir; bu projede hasta verisi toplanmadı.</p>
 <p>Bu bir ders projesidir, klinik bir araç değildir. Hazırlayanlar: Hasan Bertuğ Taş, Emre Özdemir · Ders sorumlusu: Prof. Dr. Sabri Erdem · Dokuz Eylül Üniversitesi. Kuramsal çerçeve: Russell &amp; Norvig, Artificial Intelligence: A Modern Approach. Yöntemsel esin: Stanford CS221.</p>
 </footer>
+</main>
 </div>
+<div class="tip" id="tip" hidden></div>
 <script>
 const D = {"cases":[{"stratum":"S1 yuksek olasilik, gercekte kotu huylu, A2 KARAR(kotu huylu)","patient":"LIDC-IDRI-0829","reader":2,"fold":2,"truth":1,"truth_mean":5.0,"bins":{"subtlety":"b5","calcification":"no","sphericity":"b3","margin":"b3","lobulation":"b3","spiculation":"b4","texture":"b4"},"cnn_out":4.8679,"p":0.8856,"reader_ans":{"subtlety":"b5","calcification":"no","sphericity":"b2","margin":"b1","lobulation":"b2","spiculation":"b3","texture":"b5"},"voi":[{"concept":"subtlety","answers":["b1","b2","b3","b4","b5"],"pa":[0.0166,0.0309,0.1379,0.2521,0.5625],"pm":[0.7252,0.7791,0.8059,0.8726,0.9216]},{"concept":"calcification","answers":["no","yes"],"pa":[0.9436,0.0564],"pm":[0.8927,0.7662]},{"concept":"sphericity","answers":["b1","b2","b3","b4","b5"],"pa":[0.0218,0.1269,0.3614,0.2815,0.2084],"pm":[0.8087,0.8778,0.8911,0.8899,0.8831]},{"concept":"margin","answers":["b1","b2","b3","b4","b5"],"pa":[0.1324,0.1807,0.1823,0.3003,0.2042],"pm":[0.8588,0.895,0.8889,0.8906,0.8843]},{"concept":"lobulation","answers":["b1","b2","b3","b4","b5"],"pa":[0.272,0.3099,0.1967,0.1318,0.0896],"pm":[0.8917,0.8825,0.8875,0.8928,0.863]},{"concept":"spiculation","answers":["b1","b2","b3","b4","b5"],"pa":[0.2206,0.2048,0.2167,0.1514,0.2066],"pm":[0.886,0.8881,0.891,0.8892,0.8744]},{"concept":"texture","answers":["b1","b2","b3","b4","b5"],"pa":[0.0899,0.036,0.0905,0.1447,0.6389],"pm":[0.7683,0.8266,0.8687,0.8885,0.9071]}],"agents":{"varsayilan (c_FN=10, c_q=0.05, c_h=0.4)":{"A2":{"action":"KARAR(kotu huylu)","queries":[],"loss":0.0},"A3":{"action":"KARAR(kotu huylu)","queries":[],"loss":0.0},"A4":{"action":"KARAR(kotu huylu)","queries":[],"loss":0.0}},"ucuz sorgu (c_FN=10, c_q=0.01, c_h=0.4)":{"A2":{"action":"KARAR(kotu huylu)","queries":[],"loss":0.0},"A3":{"action":"KARAR(kotu huylu)","queries":[],"loss":0.0},"A4":{"action":"KARAR(kotu huylu)","queries":[],"loss":0.0}}}},{"stratum":"S3 A2 havale eder, gercekte kotu huylu","patient":"LIDC-IDRI-0598","reader":1,"fold":4,"truth":1,"truth_mean":3.3333,"bins":{"subtlety":"b4","calcification":"no","sphericity":"b4","margin":"b4","lobulation":"b1","spiculation":"b1","texture":"b5"},"cnn_out":2.7085,"p":0.2442,"reader_ans":{"subtlety":"b4","calcification":"no","sphericity":"b5","margin":"b5","lobulation":"b1","spiculation":"b1","texture":"b5"},"voi":[{"concept":"subtlety","answers":["b1","b2","b3","b4","b5"],"pa":[0.0287,0.0722,0.23,0.3168,0.3524],"pm":[0.161,0.1537,0.1845,0.2165,0.3334]},{"concept":"calcification","answers":["no","yes"],"pa":[0.9469,0.0531],"pm":[0.2478,0.1795]},{"concept":"sphericity","answers":["b1","b2","b3","b4","b5"],"pa":[0.004,0.0672,0.2951,0.354,0.2796],"pm":[0.2726,0.2462,0.2454,0.2437,0.2427]},{"concept":"margin","answers":["b1","b2","b3","b4","b5"],"pa":[0.0204,0.0499,0.0996,0.3464,0.4837],"pm":[0.2983,0.2801,0.2686,0.2459,0.232]},{"concept":"lobulation","answers":["b1","b2","b3","b4","b5"],"pa":[0.6522,0.2135,0.0857,0.034,0.0145],"pm":[0.2237,0.2512,0.2946,0.3786,0.4495]},{"concept":"spiculation","answers":["b1","b2","b3","b4","b5"],"pa":[0.7101,0.191,0.0595,0.02,0.0193],"pm":[0.2319,0.241,0.2952,0.3695,0.4419]},{"concept":"texture","answers":["b1","b2","b3","b4","b5"],"pa":[0.0164,0.0081,0.0315,0.1084,0.8356],"pm":[0.2866,0.2784,0.2549,0.2452,0.2425]}],"agents":{"varsayilan (c_FN=10, c_q=0.05, c_h=0.4)":{"A2":{"action":"HAVALE","queries":[],"loss":0.4},"A3":{"action":"HAVALE","queries":[],"loss":0.4},"A4":{"action":"HAVALE","queries":[],"loss":0.4}},"ucuz sorgu (c_FN=10, c_q=0.01, c_h=0.4)":{"A2":{"action":"HAVALE","queries":[],"loss":0.4},"A3":{"action":"HAVALE","queries":[],"loss":0.4},"A4":{"action":"HAVALE","queries":[],"loss":0.4}}}},{"stratum":"S4 A2 havale eder, gercekte iyi huylu","patient":"LIDC-IDRI-0929","reader":3,"fold":4,"truth":0,"truth_mean":1.0,"bins":{"subtlety":"b4","calcification":"yes","sphericity":"b4","margin":"b5","lobulation":"b1","spiculation":"b1","texture":"b5"},"cnn_out":1.3579,"p":0.0855,"reader_ans":{"subtlety":"b5","calcification":"yes","sphericity":"b4","margin":"b5","lobulation":"b1","spiculation":"b1","texture":"b5"},"voi":[{"concept":"subtlety","answers":["b1","b2","b3","b4","b5"],"pa":[0.0259,0.0584,0.2,0.2968,0.4188],"pm":[0.125,0.0864,0.0826,0.0822,0.0867]},{"concept":"calcification","answers":["no","yes"],"pa":[0.2916,0.7084],"pm":[0.1281,0.068]},{"concept":"sphericity","answers":["b1","b2","b3","b4","b5"],"pa":[0.0035,0.0602,0.2832,0.3621,0.291],"pm":[0.1032,0.0843,0.0856,0.0857,0.0852]},{"concept":"margin","answers":["b1","b2","b3","b4","b5"],"pa":[0.0093,0.0293,0.0655,0.3321,0.5638],"pm":[0.1258,0.1025,0.0966,0.0857,0.0825]},{"concept":"lobulation","answers":["b1","b2","b3","b4","b5"],"pa":[0.6701,0.2113,0.0799,0.0278,0.0109],"pm":[0.0781,0.0884,0.1057,0.1467,0.1782]},{"concept":"spiculation","answers":["b1","b2","b3","b4","b5"],"pa":[0.719,0.1916,0.0565,0.0175,0.0154],"pm":[0.0808,0.0842,0.1067,0.1415,0.1816]},{"concept":"texture","answers":["b1","b2","b3","b4","b5"],"pa":[0.0139,0.0061,0.0288,0.1064,0.8448],"pm":[0.1391,0.1392,0.0994,0.0871,0.0835]}],"agents":{"varsayilan (c_FN=10, c_q=0.05, c_h=0.4)":{"A2":{"action":"HAVALE","queries":[],"loss":0.4},"A3":{"action":"HAVALE","queries":[],"loss":0.4},"A4":{"action":"HAVALE","queries":[],"loss":0.4}},"ucuz sorgu (c_FN=10, c_q=0.01, c_h=0.4)":{"A2":{"action":"HAVALE","queries":[],"loss":0.4},"A3":{"action":"HAVALE","queries":[],"loss":0.4},"A4":{"action":"HAVALE","queries":[],"loss":0.4}}}},{"stratum":"S5 ucuz sorguda A3 sorar ve karari A2'den farkli","patient":"LIDC-IDRI-0898","reader":3,"fold":3,"truth":1,"truth_mean":4.0,"bins":{"subtlety":"b4","calcification":"no","sphericity":"b4","margin":"b4","lobulation":"b2","spiculation":"b2","texture":"b5"},"cnn_out":3.017,"p":0.5162,"reader_ans":{"subtlety":"b5","calcification":"no","sphericity":"b4","margin":"b4","lobulation":"b1","spiculation":"b2","texture":"b5"},"voi":[{"concept":"subtlety","answers":["b1","b2","b3","b4","b5"],"pa":[0.0279,0.0722,0.2091,0.3099,0.3808],"pm":[0.3839,0.3839,0.431,0.4682,0.6367]},{"concept":"calcification","answers":["no","yes"],"pa":[0.9597,0.0403],"pm":[0.5182,0.4676]},{"concept":"sphericity","answers":["b1","b2","b3","b4","b5"],"pa":[0.0039,0.0724,0.3163,0.3502,0.2572],"pm":[0.5257,0.5341,0.5234,0.5135,0.5057]},{"concept":"margin","answers":["b1","b2","b3","b4","b5"],"pa":[0.0303,0.0612,0.1198,0.3426,0.4462],"pm":[0.6202,0.5761,0.5547,0.5181,0.489]},{"concept":"lobulation","answers":["b1","b2","b3","b4","b5"],"pa":[0.5267,0.2391,0.1319,0.0696,0.0327],"pm":[0.465,0.5342,0.5813,0.6484,0.6633]},{"concept":"spiculation","answers":["b1","b2","b3","b4","b5"],"pa":[0.5808,0.1937,0.1063,0.0577,0.0615],"pm":[0.4719,0.5244,0.598,0.6444,0.6462]},{"concept":"texture","answers":["b1","b2","b3","b4","b5"],"pa":[0.0205,0.0099,0.0377,0.1208,0.811],"pm":[0.5856,0.5451,0.519,0.5156,0.514]}],"agents":{"varsayilan (c_FN=10, c_q=0.05, c_h=0.4)":{"A2":{"action":"HAVALE","queries":[],"loss":0.4},"A3":{"action":"HAVALE","queries":[],"loss":0.4},"A4":{"action":"HAVALE","queries":[],"loss":0.4}},"ucuz sorgu (c_FN=10, c_q=0.01, c_h=0.4)":{"A2":{"action":"HAVALE","queries":[],"loss":0.4},"A3":{"action":"KARAR(kotu huylu)","queries":[{"concept":"subtlety"}],"loss":0.01},"A4":{"action":"HAVALE","queries":[{"concept":"subtlety"},{"concept":"lobulation"},{"concept":"spiculation"}],"loss":0.43}}}},{"stratum":"S6 ucuz sorguda A3 sorar, karar ayni kalir","patient":"LIDC-IDRI-0941","reader":3,"fold":3,"truth":0,"truth_mean":2.6667,"bins":{"subtlety":"b4","calcification":"no","sphericity":"b3","margin":"b4","lobulation":"b2","spiculation":"b2","texture":"b5"},"cnn_out":3.1716,"p":0.5333,"reader_ans":{"subtlety":"b4","calcification":"no","sphericity":"b4","margin":"b4","lobulation":"b2","spiculation":"b2","texture":"b5"},"voi":[{"concept":"subtlety","answers":["b1","b2","b3","b4","b5"],"pa":[0.028,0.0719,0.2084,0.309,0.3827],"pm":[0.3998,0.4006,0.4481,0.4857,0.6528]},{"concept":"calcification","answers":["no","yes"],"pa":[0.9599,0.0401],"pm":[0.5353,0.4853]},{"concept":"sphericity","answers":["b1","b2","b3","b4","b5"],"pa":[0.0105,0.1215,0.3637,0.3037,0.2006],"pm":[0.529,0.5356,0.5352,0.533,0.5292]},{"concept":"margin","answers":["b1","b2","b3","b4","b5"],"pa":[0.0372,0.0689,0.1304,0.3438,0.4197],"pm":[0.6151,0.5829,0.5631,0.5346,0.5075]},{"concept":"lobulation","answers":["b1","b2","b3","b4","b5"],"pa":[0.5015,0.2433,0.1397,0.0778,0.0377],"pm":[0.4873,0.5488,0.5853,0.6385,0.6351]},{"concept":"spiculation","answers":["b1","b2","b3","b4","b5"],"pa":[0.5672,0.1942,0.1105,0.0614,0.0667],"pm":[0.4922,0.5409,0.6053,0.6441,0.6391]},{"concept":"texture","answers":["b1","b2","b3","b4","b5"],"pa":[0.0223,0.0108,0.039,0.1213,0.8067],"pm":[0.5955,0.5511,0.5307,0.5319,0.5317]}],"agents":{"varsayilan (c_FN=10, c_q=0.05, c_h=0.4)":{"A2":{"action":"HAVALE","queries":[],"loss":0.4},"A3":{"action":"HAVALE","queries":[],"loss":0.4},"A4":{"action":"HAVALE","queries":[],"loss":0.4}},"ucuz sorgu (c_FN=10, c_q=0.01, c_h=0.4)":{"A2":{"action":"HAVALE","queries":[],"loss":0.4},"A3":{"action":"HAVALE","queries":[{"concept":"subtlety"}],"loss":0.41},"A4":{"action":"HAVALE","queries":[{"concept":"subtlety"}],"loss":0.41}}}},{"stratum":"S7 A2 hatasi: KARAR(kotu huylu) ama gercekte iyi huylu (FP)","patient":"LIDC-IDRI-0686","reader":3,"fold":0,"truth":0,"truth_mean":2.6667,"bins":{"subtlety":"b4","calcification":"no","sphericity":"b3","margin":"b4","lobulation":"b2","spiculation":"b2","texture":"b4"},"cnn_out":3.0522,"p":0.6164,"reader_ans":{"subtlety":"b5","calcification":"no","sphericity":"b3","margin":"b3","lobulation":"b2","spiculation":"b2","texture":"b5"},"voi":[{"concept":"subtlety","answers":["b1","b2","b3","b4","b5"],"pa":[0.0377,0.0713,0.209,0.292,0.39],"pm":[0.4844,0.4961,0.5488,0.5914,0.706]},{"concept":"calcification","answers":["no","yes"],"pa":[0.9501,0.0499],"pm":[0.6204,0.5394]},{"concept":"sphericity","answers":["b1","b2","b3","b4","b5"],"pa":[0.0264,0.157,0.3583,0.2714,0.1869],"pm":[0.6295,0.6168,0.6203,0.6128,0.6119]},{"concept":"margin","answers":["b1","b2","b3","b4","b5"],"pa":[0.0626,0.1121,0.1485,0.329,0.3478],"pm":[0.6765,0.668,0.6421,0.6141,0.5801]},{"concept":"lobulation","answers":["b1","b2","b3","b4","b5"],"pa":[0.4897,0.2409,0.1353,0.089,0.0451],"pm":[0.5667,0.6334,0.6738,0.7083,0.7114]},{"concept":"spiculation","answers":["b1","b2","b3","b4","b5"],"pa":[0.569,0.1997,0.0965,0.0643,0.0705],"pm":[0.5697,0.6299,0.6892,0.7501,0.7332]},{"concept":"texture","answers":["b1","b2","b3","b4","b5"],"pa":[0.1178,0.0436,0.0712,0.1142,0.6533],"pm":[0.6594,0.6529,0.6444,0.6166,0.6031]}],"agents":{"varsayilan (c_FN=10, c_q=0.05, c_h=0.4)":{"A2":{"action":"KARAR(kotu huylu)","queries":[],"loss":1.0},"A3":{"action":"KARAR(kotu huylu)","queries":[],"loss":1.0},"A4":{"action":"KARAR(kotu huylu)","queries":[],"loss":1.0}},"ucuz sorgu (c_FN=10, c_q=0.01, c_h=0.4)":{"A2":{"action":"KARAR(kotu huylu)","queries":[],"loss":1.0},"A3":{"action":"KARAR(kotu huylu)","queries":[{"concept":"subtlety"}],"loss":1.01},"A4":{"action":"KARAR(kotu huylu)","queries":[{"concept":"subtlety"}],"loss":1.01}}}},{"stratum":"S8 ucuz sorguda A3 sorar ve yine de yanlis karar verir","patient":"LIDC-IDRI-0673","reader":3,"fold":0,"truth":0,"truth_mean":2.6667,"bins":{"subtlety":"b4","calcification":"no","sphericity":"b3","margin":"b4","lobulation":"b2","spiculation":"b2","texture":"b5"},"cnn_out":3.268,"p":0.594,"reader_ans":{"subtlety":"b5","calcification":"no","sphericity":"b3","margin":"b5","lobulation":"b2","spiculation":"b2","texture":"b5"},"voi":[{"concept":"subtlety","answers":["b1","b2","b3","b4","b5"],"pa":[0.0279,0.0625,0.1988,0.2919,0.419],"pm":[0.4367,0.4434,0.5094,0.5578,0.6923]},{"concept":"calcification","answers":["no","yes"],"pa":[0.9506,0.0494],"pm":[0.5988,0.5017]},{"concept":"sphericity","answers":["b1","b2","b3","b4","b5"],"pa":[0.0241,0.1502,0.3569,0.2771,0.1918],"pm":[0.6201,0.5973,0.5979,0.589,0.5883]},{"concept":"margin","answers":["b1","b2","b3","b4","b5"],"pa":[0.0421,0.0833,0.1326,0.3407,0.4012],"pm":[0.6632,0.658,0.6289,0.5966,0.5597]},{"concept":"lobulation","answers":["b1","b2","b3","b4","b5"],"pa":[0.4962,0.2401,0.1334,0.0868,0.0435],"pm":[0.5423,0.6119,0.6556,0.6932,0.6992]},{"concept":"spiculation","answers":["b1","b2","b3","b4","b5"],"pa":[0.5846,0.1991,0.0926,0.0594,0.0643],"pm":[0.5463,0.6081,0.6732,0.7448,0.7311]},{"concept":"texture","answers":["b1","b2","b3","b4","b5"],"pa":[0.0306,0.0154,0.0381,0.1085,0.8074],"pm":[0.6421,0.6319,0.6135,0.5963,0.5903]}],"agents":{"varsayilan (c_FN=10, c_q=0.05, c_h=0.4)":{"A2":{"action":"HAVALE","queries":[],"loss":0.4},"A3":{"action":"HAVALE","queries":[],"loss":0.4},"A4":{"action":"HAVALE","queries":[],"loss":0.4}},"ucuz sorgu (c_FN=10, c_q=0.01, c_h=0.4)":{"A2":{"action":"HAVALE","queries":[],"loss":0.4},"A3":{"action":"KARAR(kotu huylu)","queries":[{"concept":"subtlety"}],"loss":1.01},"A4":{"action":"KARAR(kotu huylu)","queries":[{"concept":"subtlety"}],"loss":1.01}}}}],
 "main":[{"agent":"A0","loss_mean":0.4,"loss_lo":0.4,"loss_hi":0.4,"FN_count":0,"FP_count":0,"ref_mean":1.0},{"agent":"A1","loss_mean":0.4425,"loss_lo":0.3844,"loss_hi":0.5098,"FN_count":48,"FP_count":1022,"ref_mean":0.0},{"agent":"A2","loss_mean":0.3264,"loss_lo":0.3135,"loss_hi":0.3399,"FN_count":0,"FP_count":83,"ref_mean":0.7549},{"agent":"A3","loss_mean":0.3264,"loss_lo":0.3135,"loss_hi":0.3399,"FN_count":0,"FP_count":83,"ref_mean":0.7549},{"agent":"A4","loss_mean":0.3264,"loss_lo":0.3135,"loss_hi":0.3399,"FN_count":0,"FP_count":83,"ref_mean":0.7549},{"agent":"A5","loss_mean":0.2938,"loss_lo":0.2656,"loss_hi":0.3304,"FN_count":16,"FP_count":188,"ref_mean":0.4782},{"agent":"A6","loss_mean":0.6662,"loss_lo":0.550,"loss_hi":0.791,"FN_count":172,"FP_count":209,"ref_mean":0.245},{"agent":"A7","loss_mean":0.3065,"loss_lo":0.287,"loss_hi":0.329,"FN_count":3,"FP_count":173,"ref_mean":0.617},{"agent":"R","loss_mean":2.3008,"loss_lo":2.0881,"loss_hi":2.5002,"FN_count":756,"FP_count":249,"ref_mean":0.0}],
 "rthr":[{"loss_mean":0.5059,"loss_lo":0.4622,"loss_hi":0.5542,"FN_count":24,"FP_count":1477}],
 "ref":[{"c_h":0.2,"agent":"A0","referral_pct":100.0,"mean_loss":0.2},{"c_h":0.2,"agent":"A2","referral_pct":87.4484,"mean_loss":0.1767},{"c_h":0.2,"agent":"A5","referral_pct":70.2416,"mean_loss":0.1829},{"c_h":0.2,"agent":"R_thr","referral_pct":0.0,"mean_loss":0.5059},{"c_h":0.4,"agent":"A0","referral_pct":100.0,"mean_loss":0.4},{"c_h":0.4,"agent":"A2","referral_pct":75.4862,"mean_loss":0.3264},{"c_h":0.4,"agent":"A5","referral_pct":47.8197,"mean_loss":0.2938},{"c_h":0.4,"agent":"R_thr","referral_pct":0.0,"mean_loss":0.5059},{"c_h":0.7,"agent":"A0","referral_pct":100.0,"mean_loss":0.7},{"c_h":0.7,"agent":"A2","referral_pct":42.8698,"mean_loss":0.4716},{"c_h":0.7,"agent":"A5","referral_pct":25.6629,"mean_loss":0.5096},{"c_h":0.7,"agent":"R_thr","referral_pct":0.0,"mean_loss":0.5059}],
 "heat":{"c_h=0.2":{"c_fn=3":{"c_q=0.01":["A2",0],"c_q=0.05":["A2",0],"c_q=0.15":["A2",0],"c_q=0.4":["A2",0]},"c_fn=5":{"c_q=0.01":["A2",0],"c_q=0.05":["A2",0],"c_q=0.15":["A2",0],"c_q=0.4":["A2",0]},"c_fn=10":{"c_q=0.01":["A2",0],"c_q=0.05":["A2",0],"c_q=0.15":["A2",0],"c_q=0.4":["A2",0]},"c_fn=20":{"c_q=0.01":["A2",0],"c_q=0.05":["A2",0],"c_q=0.15":["A2",0],"c_q=0.4":["A2",0]}},"c_h=0.4":{"c_fn=3":{"c_q=0.01":["A3",0],"c_q=0.05":["A2",0],"c_q=0.15":["A2",0],"c_q=0.4":["A2",0]},"c_fn=5":{"c_q=0.01":["A4",0],"c_q=0.05":["A2",0],"c_q=0.15":["A2",0],"c_q=0.4":["A2",0]},"c_fn=10":{"c_q=0.01":["A3",0],"c_q=0.05":["A2",0],"c_q=0.15":["A2",0],"c_q=0.4":["A2",0]},"c_fn=20":{"c_q=0.01":["A3",0],"c_q=0.05":["A2",0],"c_q=0.15":["A2",0],"c_q=0.4":["A2",0]}},"c_h=0.7":{"c_fn=3":{"c_q=0.01":["A1",1],"c_q=0.05":["A1",1],"c_q=0.15":["A1",1],"c_q=0.4":["A1",1]},"c_fn=5":{"c_q=0.01":["A1",0],"c_q=0.05":["A1",0],"c_q=0.15":["A1",0],"c_q=0.4":["A1",0]},"c_fn=10":{"c_q=0.01":["A4",0],"c_q=0.05":["A1",0],"c_q=0.15":["A1",0],"c_q=0.4":["A1",0]},"c_fn=20":{"c_q=0.01":["A2",0],"c_q=0.05":["A2",0],"c_q=0.15":["A2",0],"c_q=0.4":["A2",0]}}}};
-
 const CN = {subtlety:"Belirginlik",calcification:"Kalsifikasyon",sphericity:"Küresellik",margin:"Kenar",lobulation:"Lobülasyon",spiculation:"Spikülasyon",texture:"Doku"};
 const AN = {A0:"Hep havale (referans)",A1:"Basit refleks (CNN eşiği)",A2:"Model tabanlı (CNN + BN)",A3:"Fayda tabanlı, tek adım",A4:"Fayda tabanlı, 3 adım expectimax",A5:"Gerçek bulguları bilen (ham BN)",A6:"Sabit boyut kuralı (<6 mm iyi, ≥8 mm kötü)",A7:"Yalnız çap, lojistik model",R:"Tek okuyucu, maliyete duyarsız",R_thr:"Tek okuyucu, maliyete duyarlı eşik"};
 const fmt=(x,n=3)=>x.toFixed(n).replace('.',',');
-const pct=x=>fmt(x*100,1)+'%';
+const pct=x=>'%'+fmt(x*100,1);
 const S={ci:0,asked:null,shown:false};
 const $=id=>document.getElementById(id);
 function binLabel(b){if(b==='yes')return 'var';if(b==='no')return 'yok';return b.replace('b','')+'/5';}
@@ -337,88 +468,222 @@ function best(r){let k='ref';if(r.mal<r[k])k='mal';if(r.ben<r[k])k='ben';return 
 function minr(p,c){const r=risk(p,c);return Math.min(r.ben,r.mal,r.ref);}
 function curP(){const c=D.cases[S.ci];if(!S.asked)return c.p;const q=c.voi.find(v=>v.concept===S.asked);const i=q.answers.indexOf(c.reader_ans[S.asked]);return q.pm[i];}
 function voi(c,co){return c.voi.map(q=>{const g=minr(c.p,co)-q.pa.reduce((s,a,i)=>s+a*minr(q.pm[i],co),0);return {concept:q.concept,gross:Math.max(0,g),net:Math.max(0,g)-co.q};});}
-function buildTabs(){const t=$('caseTabs');D.cases.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent='Vaka '+(i+1);b.onclick=()=>{S.ci=i;S.asked=null;S.shown=false;render();};t.appendChild(b);});}
-function whatif(c,co,bk){
-$('whatif').innerHTML=c.voi.map(q=>{const cur=c.bins[q.concept];const opts=q.answers.map((a,i)=>{const k=best(risk(q.pm[i],co));return `<span class="o o-${k} ${a===cur?'cur':''} ${k!==bk?'chg':''}" title="${CN[q.concept]} ${binLabel(a)}: P=${fmt(q.pm[i],3)} → ${actName(k)}">${binLabel(a)}<br>${fmt(q.pm[i],2)}</span>`;}).join('');return `<div class="r"><span>${CN[q.concept]}</span><div class="opts">${opts}</div></div>`;}).join('');
-}
-const FIX=[["kotu","kötü"],["dusuk","düşük"],["yuksek","yüksek"],["olasilik","olasılık"],["gercekte","gerçekte"],["karari","kararı"],["farkli","farklı"],["ayni","aynı"],["kalir","kalır"],["hatasi","hatası"],["yanlis","yanlış"],["ucuz sorguda","ucuz soruda"],["iyi huylu","iyi huylu"]];
-function render(){
-const c=D.cases[S.ci],co=costs();
-[...$('caseTabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S.ci));
-$('oFn').textContent=co.fn;$('oH').textContent=fmt(co.h,2);$('oQ').textContent=fmt(co.q,3);
-$('cPatient').textContent=c.patient+' · dışarıda bırakılan okuyucu '+c.reader+' · kat '+c.fold;
-let st=c.stratum.replace(/^S\d+\s*/,'');FIX.forEach(([a,b])=>{st=st.split(a).join(b);});$('cStratum').textContent=st;
-$('binTable').innerHTML=Object.keys(CN).map(k=>`<tr class="${S.asked===k?'hl':''}"><td>${CN[k]}</td><td class="mono">${binLabel(c.bins[k])}</td><td class="mono">${S.asked===k?binLabel(c.reader_ans[k]):'—'}</td></tr>`).join('');
-const p=curP();$('pVal').textContent=fmt(p,3);$('pSrc').textContent=S.asked?('CNN + okuyucunun '+CN[S.asked].toLowerCase()+' cevabı'):'yalnızca CNN bulguları';
-$('pMeter').style.width=(p*100)+'%';
-const r=risk(p,co),bk=best(r),mx=Math.max(r.ben,r.mal,r.ref,1);
-const col={ben:'var(--ben)',mal:'var(--mal)',ref:'var(--ref)'};
-$('risks').innerHTML=['ben','mal','ref'].map(k=>`<div class="risk ${k===bk?'best':''}"><span>${actName(k)}</span><div class="bar"><i style="width:${r[k]/mx*100}%;background:${col[k]}"></i></div><span class="mono" style="text-align:right">${fmt(r[k])}</span></div>`).join('');
-const thr=co.h/co.fn;
-$('decision').className='decision d-'+bk;
-$('decision').innerHTML=`<span class="eyebrow">Ajanın kararı</span><span class="act">${actName(bk)}</span><span class="note">İyi huylu demek için P &lt; c<sub>h</sub>/c<sub>FN</sub> = ${fmt(thr,3)} olmalı. Kötü huylu demek için P &gt; ${fmt(1-co.h,2)} olmalı. Arada kalınca en ucuz seçenek havale.</span>`;
-whatif(c,co,bk);
-const v=voi(c,co).sort((a,b)=>b.net-a.net);
-$('voiTable').innerHTML=v.map((x,i)=>`<tr class="${i===0&&x.net>0&&!S.asked?'hl':''}"><td>${CN[x.concept]}</td><td class="num mono">${fmt(x.gross,4)}</td><td class="num mono ${x.net>0?'pos':'neg'}">${x.net>0?'+':''}${fmt(x.net,4)}</td></tr>`).join('');
-const top=v[0],ab=$('askBtn');
-if(S.asked){ab.disabled=true;ab.textContent='Soru soruldu: '+CN[S.asked];}
-else if(top.net>0){ab.disabled=false;ab.textContent='A3 soruyor: '+CN[top.concept];ab.onclick=()=>{S.asked=top.concept;render();};}
-else{ab.disabled=true;ab.textContent='Sormaya değmez (hiçbir sorunun net değeri pozitif değil)';}
-const tb=$('truthBox');tb.hidden=!S.shown;
-if(S.shown){const m=c.truth===1;let loss=bk==='ref'?co.h:(bk==='ben'?(m?co.fn:0):(m?0:1));if(S.asked)loss+=co.q;
-const ok=(bk==='mal'&&m)||(bk==='ben'&&!m);
-tb.innerHTML=`<b>Gerçek:</b> <span class="pill ${m?'p-mal':'p-ben'}">${m?'Kötü huylu':'İyi huylu'}</span> (diğer okuyucuların ortalaması ${fmt(c.truth_mean,2)}/5). Bu karar için kayıp: <span class="mono">${fmt(loss,2)}</span>. ${bk==='ref'?'Vaka uzmana gitti.':(ok?'Doğru karar.':(m?'Kanser kaçırıldı.':'Yanlış alarm.'))}`;}
-$('agentGrid').innerHTML=Object.keys(c.agents).map(s=>{const lbl=s.startsWith('ucuz')?'Ucuz soru (c<sub>q</sub>=0,01)':'Varsayılan (c<sub>q</sub>=0,05)';return `<div><div class="eyebrow" style="margin-bottom:6px">${lbl}</div><table><tbody>${['A2','A3','A4'].map(a=>{const x=c.agents[s][a];const k=x.action.includes('kotu')?'mal':x.action.includes('iyi')?'ben':'ref';const q=x.queries.length?x.queries.map(y=>CN[y.concept]).join(', '):'soru yok';return `<tr><td class="mono">${a}</td><td><span class="pill p-${k}">${actName(k)}</span></td><td class="note">${q}</td><td class="num mono">${fmt(x.loss,2)}</td></tr>`;}).join('')}</tbody></table></div>`;}).join('');
-}
-function mainTable(){
-const rows=D.main.map(r=>({a:r.agent,m:r.loss_mean,lo:r.loss_lo,hi:r.loss_hi,fn:r.FN_count,fp:r.FP_count,ref:r.ref_mean}));
-const t=D.rthr[0];rows.push({a:'R_thr',m:t.loss_mean,lo:t.loss_lo,hi:t.loss_hi,fn:t.FN_count,fp:t.FP_count,ref:0});
-document.querySelector('#mainTable tbody').innerHTML=rows.map(r=>{const w=Math.min(r.m,1)*100;const hl=(r.a==='A2'||r.a==='A7');return `<tr class="${hl?'hl':''}"><td class="mono">${r.a.replace('_thr','<sub>thr</sub>')}</td><td>${AN[r.a]}</td><td class="num mono">${fmt(r.m)} <span class="note">[${fmt(r.lo)}–${fmt(r.hi)}]</span></td><td><div class="bar"><i style="width:${w}%;background:${r.a==='A7'?'var(--ref)':'var(--accent)'}"></i></div>${r.m>1?'<span class="note">ölçek dışı</span>':''}</td><td class="num mono">${r.fn}</td><td class="num mono">${r.fp}</td><td class="num mono">${pct(r.ref)}</td></tr>`;}).join('');
-}
 const HV={'0.2':{'tümü':[87.5,0,6]},'0.4':{'3':[59.5,15,83],'5':[72.5,0,83],'10':[75.5,0,83],'20':[75.5,0,83]},'0.7':{'3':[14.0,82,582],'5':[26.3,19,582],'10':[42.9,0,582],'20':[42.9,0,582]}};
-let HH='0.4',HF='10';
-function hv(){
-const th=$('hvH');th.innerHTML='';Object.keys(HV).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent='c_h = '+k.replace('.',',');b.setAttribute('aria-pressed',k===HH);b.onclick=()=>{HH=k;if(!HV[HH][HF])HF=Object.keys(HV[HH])[0];hv();};th.appendChild(b);});
-const tf=$('hvF');tf.innerHTML='';Object.keys(HV[HH]).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=(k==='tümü'?'tüm c_FN değerleri':'c_FN = '+k);b.setAttribute('aria-pressed',k===HF);b.onclick=()=>{HF=k;hv();};tf.appendChild(b);});
-const d=HV[HH][HF];
-const row=(l,w,c,u)=>`<div class="row"><span>${l}</span><div class="bar"><i style="width:${w}%;background:${c}"></i></div><span class="mono" style="text-align:right">${u}</span></div>`;
-$('hvOut').innerHTML=`<div class="hv">${row('Havale',d[0],'var(--ref)',fmt(d[0],1)+'%')}${row('Kaçırılan (FN)',Math.min(100,d[1]/582*300),'var(--mal)',d[1])}${row('Yanlış alarm (FP)',d[2]/582*100,'var(--accent)',d[2])}</div><p class="note" style="margin-top:8px">FP çubuğu 582'ye, FN çubuğu 194'e göre ölçeklidir. c_FN=10 ve 20 aynı sonucu verdi. Yalnızca kayıtlı ayarlar gösterilir.</p>`;
-}
-let HC='c_h=0.4';
-function heat(){
-const t=$('heatTabs');t.innerHTML='';Object.keys(D.heat).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent='c_h = '+k.split('=')[1].replace('.',',');b.setAttribute('aria-pressed',k===HC);b.onclick=()=>{HC=k;heat();};t.appendChild(b);});
-const g=D.heat[HC],fns=Object.keys(g),qs=Object.keys(g[fns[0]]);
-const col={A1:'var(--ref-soft)',A2:'var(--accent-soft)',A3:'var(--ben-soft)',A4:'var(--ben-soft)'};
-let h='<div class="h rh">c<sub>FN</sub> \\ c<sub>q</sub></div>'+qs.map(q=>`<div class="h">${q.split('=')[1].replace('.',',')}</div>`).join('');
-fns.forEach(f=>{h+=`<div class="h rh">${f.split('=')[1]}</div>`+qs.map(q=>{const x=g[f][q];return `<div class="cell ${x[1]?'dist':''}" style="background:${col[x[0]]||'var(--panel)'}">${x[0]}</div>`;}).join('');});
-$('heat').innerHTML=h;
-}
-function refTable(){
-document.querySelector('#refTable tbody').innerHTML=D.ref.filter(r=>['A0','A2','A5','R_thr'].includes(r.agent)).map(r=>`<tr class="${r.agent==='A2'?'hl':''}"><td class="mono">${fmt(r.c_h,1)}</td><td class="mono">${r.agent.replace('_thr','<sub>thr</sub>')}</td><td class="num mono">${fmt(r.referral_pct,1)}%</td><td class="num mono">${fmt(r.mean_loss)}</td></tr>`).join('');
-}
 const DEG=[
 {l:0,q:0.01,a2:0.3264,a3:0.3168,a4:0.3169},
 {l:0.25,q:0.01,a2:0.3511,a3:0.3353,a4:0.3311},
 {l:0.5,q:0.01,a2:0.3774,a3:0.3610,a4:0.3559},
 {l:0.75,q:0.01,a2:0.4000,a3:0.3892,a4:0.3765}];
-function degChart(){
-const W=460,H=240,L=48,R=34,T=12,B=34;
-const x=l=>L+(l/0.75)*(W-L-R);const y0=0.30,y1=0.41;const y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
-const ser=[['a2','A2','var(--muted)'],['a3','A3','var(--accent)'],['a4','A4','var(--ben)']];
-let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="λ'ya göre ortalama kayıp, ucuz soru">`;
-[0.30,0.32,0.34,0.36,0.38,0.40].forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono,monospace">${fmt(v,2)}</text>`;});
-DEG.forEach(r=>{s+=`<text x="${x(r.l)}" y="${H-12}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono,monospace">λ=${fmt(r.l,2)}</text>`;});
-ser.forEach(([k,n,c])=>{s+=`<polyline points="${DEG.map(r=>x(r.l)+','+y(r[k])).join(' ')}" fill="none" stroke="${c}" stroke-width="2"/>`;DEG.forEach(r=>{s+=`<circle cx="${x(r.l)}" cy="${y(r[k])}" r="3.5" fill="${c}"/>`;});});
-$('degChart').innerHTML=s+'</svg>';
-$('degLegend').innerHTML=ser.map(([k,n,c])=>`<span class="chip"><b style="color:${c}">●</b> ${n} ${AN[n]}</span>`).join('');
-document.querySelector('#degTable tbody').innerHTML=DEG.map(r=>`<tr><td class="mono">${fmt(r.l,2)}</td><td class="mono">0,01</td><td class="num mono">${fmt(r.a2,4)}</td><td class="num mono">${fmt(r.a3-r.a2,4)}</td><td class="num mono">${fmt(r.a4-r.a2,4)}</td></tr>`).join('');
+const FIX=[["kotu","kötü"],["dusuk","düşük"],["yuksek","yüksek"],["olasilik","olasılık"],["gercekte","gerçekte"],["karari","kararı"],["farkli","farklı"],["ayni","aynı"],["kalir","kalır"],["hatasi","hatası"],["yanlis","yanlış"],["ucuz sorguda","ucuz soruda"],["iyi huylu","iyi huylu"]];
+/* ---- Görünüm ---- */
+S.ci=3; // sayfa, soru maliyetinin de etkili olduğu Vaka 4 ile açılır
+const root=document.documentElement;
+const WIDE=matchMedia('(min-width:73.75em)');
+const rem=()=>parseFloat(getComputedStyle(root).fontSize)/16;
+const neg=(x,n)=>fmt(x,n).replace('-','−');
+const an=a=>a.replace('_thr','<sub>thr</sub>');
+const pill=k=>`<span class="pill k-${k}">${actName(k)}</span>`;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ROWS=D.main.map(r=>({a:r.agent,m:r.loss_mean,lo:r.loss_lo,hi:r.loss_hi,fn:r.FN_count,fp:r.FP_count,ref:r.ref_mean}));
+{const t=D.rthr[0];ROWS.push({a:'R_thr',m:t.loss_mean,lo:t.loss_lo,hi:t.loss_hi,fn:t.FN_count,fp:t.FP_count,ref:0});}
+const ORDER=D.cases.map((c,i)=>i).sort((a,b)=>D.cases[a].p-D.cases[b].p);
+
+function buildTabs(){ORDER.forEach(i=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;b.innerHTML=`<span>${i+1}</span>`;b.setAttribute('aria-label',`Vaka ${i+1}, olasılık ${fmt(D.cases[i].p)}`);b.onclick=e=>click(e,()=>{S.ci=i;S.asked=null;S.shown=false;});$('caseTabs').appendChild(b);});}
+
+/* Karar sınırları. Bir c_FN için: P < bLo iyi huylu, bLo..bHi havale, P > bHi kötü huylu.
+   Havale yalnızca c_h < c_FN/(1+c_FN) iken en ucuz olabilir; değilse iki sınır 1/(1+c_FN)'de birleşir. */
+const hasRef=(f,h)=>h<f/(1+f)-1e-9;
+const bLo=(f,h)=>hasRef(f,h)?h/f:1/(1+f);
+const bHi=(f,h)=>hasRef(f,h)?1-h:1/(1+f);
+
+/* Numaraları olasılıklarına en yakın yere, ama birbirine değmeyecek aralıkla dizer. */
+function spread(des,gap,lo,hi){const n=des.length,f=[],b=[];
+for(let i=0;i<n;i++)f[i]=Math.max(des[i],i?f[i-1]+gap:lo);
+for(let i=n-1;i>=0;i--)b[i]=Math.min(des[i],i<n-1?b[i+1]-gap:hi);
+const m=f.map((v,i)=>(v+b[i])/2);
+for(let i=0;i<n;i++)m[i]=Math.max(m[i],i?m[i-1]+gap:lo);
+for(let i=n-1;i>=0;i--)m[i]=Math.min(m[i],i<n-1?m[i+1]-gap:hi);
+return m;}
+
+/* Hareket. Yalnızca fareyle/dokunarak yapılan tek tıklamalarda çalışır; kaydırıcı, klavye ve
+   prefers-reduced-motion için değişim anındadır. V haritada o an görünen durumdur: yeni bir
+   tıklama hareketi oradan sürdürür, kaydırıcı ise keser. */
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)'),MOVE=240,FLASH=300;
+const ease=t=>1-Math.pow(1-t,4);
+let V=null,raf=0,ANIM=false,lastBk=null;
+function click(ev,f){ANIM=ev.detail>0&&!REDUCE.matches;try{f();render();}finally{ANIM=false;}}
+function moveMap(to){
+cancelAnimationFrame(raf);raf=0;const from=V;
+if(!ANIM||!from||(from.p===to.p&&from.fn===to.fn&&from.h===to.h)){V=to;drawMap(to,to);return;}
+const t0=performance.now();
+const step=now=>{const t=clamp((now-t0)/MOVE,0,1),e=ease(t),mix=(a,b)=>a+(b-a)*e;
+V=t<1?{p:mix(from.p,to.p),fn:Math.exp(mix(Math.log(from.fn),Math.log(to.fn))),h:mix(from.h,to.h)}:to;
+drawMap(V,to);raf=t<1?requestAnimationFrame(step):0;};
+drawMap(from,to);raf=requestAnimationFrame(step);}
+function flash(bk){if(ANIM&&lastBk&&bk!==lastBk&&$('act').animate){const tint=getComputedStyle(root).getPropertyValue(`--${bk}-t`).trim();$('act').getAnimations().forEach(a=>a.cancel());$('act').animate([{backgroundColor:tint},{backgroundColor:tint,offset:.4},{backgroundColor:'transparent'}],{duration:FLASH,easing:'linear'});}lastBk=bk;}
+
+/* co ve p görünen durum, to varılacak durum. Yazılar baştan son değeri taşır, yerleri titremesin diye hedefe göre seçilir. */
+function drawMap(co,to){
+const p=co.p,moving=co!==to,bk=best(risk(p,co)),toBk=best(risk(to.p,to));
+const box=$('map'),W=box.clientWidth,k=rem(),side=WIDE.matches;
+const top=box.getBoundingClientRect().top+scrollY;
+const H=root.classList.contains('print')?380:side?clamp(innerHeight-top-42,340,540):W<600?330:420;
+const L=30*k,R=1,T=20,B=42*k,pw=W-L-R,ph=H-T-B;
+const x=v=>L+v*pw,y=f=>T+(1-Math.log(f)/Math.log(30))*ph;
+// Örnekleme; havale bölgesinin kapandığı köşe noktası tam olarak eklenir
+const fs=[...Array(81)].map((_,i)=>Math.exp(Math.log(30)*i/80));const kink=co.h/(1-co.h);if(kink>1&&kink<30){fs.push(kink);fs.sort((a,b)=>a-b);}
+const at=(fn,f)=>`${x(fn(f,co.h)).toFixed(2)},${y(f).toFixed(2)}`;
+const lo=fs.map(f=>at(bLo,f)),hi=fs.map(f=>at(bHi,f));
+const refF=fs.filter(f=>hasRef(f,co.h)||Math.abs(f-kink)<1e-9);
+let s=`<svg id="mapSvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Karar haritası. Yatay eksen kötü huylu olma olasılığı, dikey eksen kaçırma maliyeti. Vaka ${S.ci+1} için olasılık ${fmt(to.p)}, kaçırma maliyeti ${to.fn}; karar: ${actName(toBk)}.">`;
+s+=`<rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="var(--mal-t)"/>`;
+s+=`<polygon points="${x(0)},${y(1)} ${lo.join(' ')} ${x(0)},${y(30)}" fill="var(--ben-t)"/>`;
+if(refF.length>1)s+=`<polygon id="refZone" points="${refF.map(f=>at(bLo,f)).join(' ')} ${[...refF].reverse().map(f=>at(bHi,f)).join(' ')}" fill="var(--ref-t)"/>`;
+s+=`<polyline points="${lo.join(' ')}" fill="none" stroke="var(--grey)" stroke-width="1.5"/><polyline points="${hi.join(' ')}" fill="none" stroke="var(--grey)" stroke-width="1.5"/>`;
+[1,3,10,30].forEach(f=>{s+=`<text x="${L-7}" y="${clamp(y(f)+4,T+10*k,T+ph)}" text-anchor="end">${f}</text>`;});
+[0,.2,.4,.6,.8,1].forEach(v=>{s+=`<text x="${x(v)}" y="${T+ph+17*k}" text-anchor="${v===1?'end':v===0?'start':'middle'}">${fmt(v,1)}</text>`;});
+s+=`<text x="${L}" y="${T+ph+36*k}">Dikey: c<tspan font-size="${10*k}" dy="3">FN</tspan><tspan dy="-3">${W<500?'':' (logaritmik)'}</tspan></text><text x="${x(1)}" y="${T+ph+36*k}" text-anchor="end">Kötü huylu olma olasılığı P</text>`;
+const cy=y(co.fn),px=x(p),tcy=y(to.fn),tpx=x(to.p);
+// Vaka numaraları ve gerçek konumlarına inen çizgiler
+const tags=spread(ORDER.map(i=>x(D.cases[i].p)),Math.min(44,(W-4)/7),22,W-22);
+if(!moving)[...$('caseTabs').children].forEach((b,j)=>{b.style.left=tags[j]+'px';});
+ORDER.forEach((i,j)=>{const own=i===S.ci,sel=own&&!moving,X=own?tpx:x(D.cases[i].p);s+=`<path d="M${tags[j]} -4L${X} ${T-4}V${cy}" fill="none" stroke="var(--ink)" stroke-width="${sel?1.75:1}" opacity="${sel?1:.38}"/>`;});
+if(moving)s+=`<line x1="${px}" x2="${px}" y1="${T}" y2="${cy}" stroke="var(--ink)" stroke-width="1.75"/>`;
+// Bölge adları: seçili satırı, nokta etiketini ve düşey çizgiyi kesmeyen ilk uygun yere
+const up=tcy>T+ph-34*k,zone=(name,a,b,w,rows)=>{for(const f of rows){const Y=y(f)+6*k;if(Y>tcy-(up?46:20)*k&&Y<tcy+(up?18:52)*k)continue;
+const f2=Math.exp(Math.log(30)*clamp(1-(Y-16*k-T)/ph,0,1)),A=Math.max(x(a(f)),x(a(f2)))+9,Z=Math.min(x(b(f)),x(b(f2)))-9;
+const segs=(tpx>A-6&&tpx<Z+6?[[A,tpx-9],[tpx+9,Z]]:[[A,Z]]).filter(q=>q[1]-q[0]>=w).sort((m,n)=>(n[1]-n[0])-(m[1]-m[0]));
+if(segs.length){const q=segs[0];s+=`<text class="zone" x="${(q[0]+q[1])/2}" y="${Y}" text-anchor="middle">${name}</text>`;return;}}};
+const h=to.h;
+zone('İyi huylu de',()=>0,f=>bLo(f,h),104*k,[1.2,1.12,1.4,1.9]);
+zone('Havale et',f=>bLo(f,h),f=>bHi(f,h),82*k,[1.9,2.6,3.6,6,18,24]);
+zone('Kötü huylu de',f=>bHi(f,h),()=>1,120*k,[1.9,2.6,3.6,6,18,24]);
+s+=`<line x1="${L}" x2="${x(1)}" y1="${cy}" y2="${cy}" stroke="var(--ink)" stroke-width="1.75"/>`;
+ORDER.forEach(i=>{if(i!==S.ci)s+=`<circle cx="${x(D.cases[i].p)}" cy="${cy}" r="${W<500?3:4}" fill="var(--ink)"/>`;});
+s+=`<circle cx="${px}" cy="${cy}" r="${(W<500?7:8)*k}" fill="var(--${bk})" stroke="var(--bg)" stroke-width="3"/>`;
+const lw=84*k,cr=(a,b)=>[bLo(to.fn,h),bHi(to.fn,h)].some(q=>x(q)>a&&x(q)<b),fitR=tpx+14*k+lw<x(1),fitL=tpx-14*k-lw>x(0);const end=!fitR||(fitL&&cr(tpx+4,tpx+16*k+lw)&&!cr(tpx-16*k-lw,tpx-4))||(fitL&&to.p>.62);s+=`<text class="key halo" style="stroke:var(--${bk}-t)" x="${end?Math.max(px-13*k,x(0)+lw):Math.min(px+13*k,x(1)-lw)}" y="${up?cy-16*k:cy+26*k}" text-anchor="${end?'end':'start'}">P = ${fmt(to.p)}</text>`;
+box.innerHTML=s+'</svg>';
+if(moving)return;
+const full=hasRef(1,h),n0=Math.floor(h/(1-h)+1e-9)+1;
+$('mapNote').innerHTML=full?'Yatay çizgi seçili c<sub>FN</sub>, noktalar yedi vakanın olasılığı. Sınırlar c<sub>h</sub> ve c<sub>FN</sub> ile değişir.':`Bu havale maliyetinde (c<sub>h</sub> = ${fmt(h,2)}) havale yalnızca c<sub>FN</sub> ${n0} ya da üstündeyken en ucuz olabilir; altında iyi huylu ve kötü huylu bölgeleri birbirine değer.`;
 }
+
+const SHORT={ben:'iyi',ref:'havale',mal:'kötü'};
+function render(){
+const c=D.cases[S.ci],co=costs();
+[...$('caseTabs').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===S.ci));
+$('oFn').textContent=co.fn;$('oH').textContent=fmt(co.h,2);$('oQ').textContent=fmt(co.q,3);
+['sFn','sH','sQ'].forEach(id=>{const e=$(id);e.style.setProperty('--f',((e.value-e.min)/(e.max-e.min)*100)+'%');e.setAttribute('aria-valuetext',e.value.replace('.',','));});
+$('cPatient').textContent=`${c.patient}, dışarıda bırakılan okuyucu ${c.reader}, kat ${c.fold}`;
+$('binTable').innerHTML=Object.keys(CN).map(k=>`<tr class="${S.asked===k?'hl':''}"><th scope="row">${CN[k]}</th><td>${binLabel(c.bins[k])}</td><td>${S.asked===k?binLabel(c.reader_ans[k]):'—'}</td></tr>`).join('');
+const p=curP(),r=risk(p,co),bk=best(r),mx=Math.max(r.ben,r.mal,r.ref,1);
+$('act').innerHTML=`<i class="dot k-${bk}"></i>${actName(bk)}`;
+$('pVal').textContent=fmt(p,3);
+$('pSrc').textContent=S.asked?('CNN + okuyucunun '+CN[S.asked].toLocaleLowerCase('tr')+' cevabı'):'yalnızca CNN bulguları';
+const who={ben:'iyi huylu demenin',mal:'kötü huylu demenin',ref:'havalenin'};
+$('why').textContent=`Bu maliyetlerle ${who[bk]} beklenen kaybı en düşük, ${fmt(r[bk])}.`;
+$('risks').innerHTML=['ben','mal','ref'].map(k=>`<div class="row k-${k} ${k===bk?'best':''}"><span>${actName(k)}</span><div class="bar"><i style="width:${r[k]/mx*100}%"></i></div><span>${fmt(r[k])}</span></div>`).join('');
+$('thr').innerHTML=hasRef(co.fn,co.h)?`İyi huylu demek için P &lt; c<sub>h</sub>/c<sub>FN</sub> = ${fmt(co.h/co.fn,3)} olmalı. Kötü huylu demek için P &gt; ${fmt(1-co.h,2)} olmalı. Arada kalınca en ucuz seçenek havale.`:`Bu maliyetlerde havale hiçbir olasılıkta tek başına en ucuz değil. Sınır P = 1/(1 + c<sub>FN</sub>) = ${fmt(1/(1+co.fn),3)}: altında iyi huylu, üstünde kötü huylu demek daha ucuz.`;
+moveMap({p,fn:co.fn,h:co.h});flash(bk);
+$('whatif').innerHTML=c.voi.map(q=>{const cur=c.bins[q.concept];const opts=q.answers.map((a,i)=>{const k=best(risk(q.pm[i],co));return `<span class="o k-${k} ${a===cur?'cur':''} ${k!==bk?'chg':''}" title="${CN[q.concept]} ${binLabel(a)}: P=${fmt(q.pm[i],3)} → ${actName(k)}"><span>${binLabel(a)}</span> <span>${fmt(q.pm[i],2)}</span>${k!==bk?`<span aria-hidden="true">${SHORT[k]}</span>`:''}<span class="vh"> ${actName(k)}; </span></span>`;}).join('');return `<div class="r"><span>${CN[q.concept]}</span><div class="opts">${opts}</div></div>`;}).join('');
+const v=voi(c,co).sort((a,b)=>b.net-a.net);
+$('voiTable').innerHTML=v.map((x,i)=>`<tr class="${i===0&&x.net>0&&!S.asked?'hl':''}"><th scope="row">${CN[x.concept]}</th><td class="n">${fmt(x.gross,4)}</td><td class="n">${x.net>0?'+':''}${neg(x.net,4)}</td></tr>`).join('');
+const t=v[0],ab=$('askBtn');$('askHint').hidden=!!S.asked||t.net>0;
+if(S.asked){ab.disabled=true;ab.textContent='Soru soruldu: '+CN[S.asked];$('askNote').textContent=`Okuyucunun cevabı: ${binLabel(c.reader_ans[S.asked])}. Olasılık buna göre güncellendi.`;}
+else if(t.net>0){ab.disabled=false;ab.textContent='A3 soruyor: '+CN[t.concept];ab.onclick=e=>click(e,()=>{S.asked=t.concept;});$('askNote').textContent='Net değeri pozitif olan en iyi soru koyu satırda.';}
+else{ab.disabled=true;ab.textContent='Sormaya değmez';$('askNote').textContent='Sormaya değmez: hiçbir sorunun net değeri pozitif değil.';}
+const tb=$('truthBox');tb.hidden=!S.shown;$('truthBtn').setAttribute('aria-expanded',S.shown);
+if(S.shown){const m=c.truth===1;let loss=bk==='ref'?co.h:(bk==='ben'?(m?co.fn:0):(m?0:1));if(S.asked)loss+=co.q;
+const ok=(bk==='mal'&&m)||(bk==='ben'&&!m);
+let st=c.stratum.replace(/^S\d+\s*/,'');FIX.forEach(([a,b])=>{st=st.split(a).join(b);});
+tb.innerHTML=`<p><b>Gerçek: ${m?'kötü huylu':'iyi huylu'}</b> (diğer okuyucuların ortalaması ${fmt(c.truth_mean,2)}/5). Bu karar için kayıp: <b class="num">${fmt(loss,2)}</b>. ${bk==='ref'?'Vaka uzmana gitti.':(ok?'Doğru karar.':(m?'Kanser kaçırıldı.':'Yanlış alarm.'))}</p><p>Vakanın seçildiği katman: <span id="cStratum">${st}</span></p>`;}
+$('agentGrid').innerHTML=Object.keys(c.agents).map(s=>`<div><h4>${s.startsWith('ucuz')?'Ucuz soru (c<sub>q</sub>=0,01)':'Varsayılan (c<sub>q</sub>=0,05)'}</h4><table style="margin-top:2px"><tbody>${['A2','A3','A4'].map(a=>{const x=c.agents[s][a];const k=x.action.includes('kotu')?'mal':x.action.includes('iyi')?'ben':'ref';const q=x.queries.length?x.queries.map(y=>CN[y.concept]).join(', '):'soru yok';const loss=S.shown?`<td class="n">${fmt(x.loss,2)}</td>`:a==='A2'?'<td class="lock" rowspan="3">"Gerçeği göster" ile açılır</td>':'';return `<tr><th scope="row">${a}</th><td>${pill(k)}</td><td class="g">${q}</td>${loss}</tr>`;}).join('')}</tbody></table></div>`).join('');
+}
+
+function plane(){
+const W=$('plane').clientWidth,mob=W<600,k=rem(),H=(mob?380:420)*Math.min(k,1.1),L=32*k,R=8,T=10,B=44*k,pw=W-L-R,ph=H-T-B,x=v=>L+pw*(v+.09)/1.15,y=v=>T+(1-(v-.2)/.62)*ph;
+let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ajanların havale oranına göre ortalama kaybı ve %95 güven aralığı. Bütün değerler aşağıdaki tabloda.">`;
+[.2,.3,.4,.5,.6,.7,.8].forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-7}" y="${y(v)+4}" text-anchor="end">${fmt(v,1)}</text>`;});
+[0,.25,.5,.75,1].forEach(v=>{s+=`<text x="${x(v)}" y="${H-25*k}" text-anchor="middle">%${v*100}</text>`;});
+s+=`<text x="${W-R}" y="${H-5}" text-anchor="end">Havale oranı</text><text x="${W-R}" y="${y(.8)+18*k}" text-anchor="end">↑ R ölçek dışı: ${fmt(D.main.find(r=>r.agent==='R').loss_mean,4)}</text>`;
+const dx={A1:mob?-9:-18,R_thr:mob?11:18},g=14*k;
+ROWS.forEach(r=>{if(['A3','A4','R'].includes(r.a))return;const big=r.a==='A2'||r.a==='A7',col=big?`var(--${r.a.toLowerCase()})`:'var(--grey)',X=x(r.ref)+(dx[r.a]||0),e=big?11:6,w=big?3:2;
+const nm={A2:mob?'A2, A3, A4':'A2, A3, A4 (aynı sonuç)',A7:mob?'A7':'A7 yalnız çap',A0:mob?'A0':'A0 hep havale',A5:mob?'A5':'A5 gerçek bulgular',A6:mob?'A6':'A6 sabit boyut kuralı',A1:'A1',R_thr:`R<tspan dy="3" font-size="${10*k}">thr</tspan>`}[r.a];
+s+=`<g data-tip="${r.a}"><line x1="${X}" x2="${X}" y1="${y(r.hi)}" y2="${y(r.lo)}" stroke="${col}" stroke-width="${w}"/>`;
+if(r.hi>r.lo)s+=[r.lo,r.hi].map(v=>`<line x1="${X-e}" x2="${X+e}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="${w}"/>`).join('');
+s+=r.a==='A7'?`<rect x="${X-4.5}" y="${y(r.m)-4.5}" width="9" height="9" transform="rotate(45 ${X} ${y(r.m)})" fill="${col}"/>`:`<circle cx="${X}" cy="${y(r.m)}" r="${big?5:4}" fill="${col}"/>`;
+const q={A2:['middle',0,y(r.hi)-11],A7:['middle',0,y(r.lo)+19*k],A0:['middle',mob?0:-12,y(r.m)-14],A5:['end',-g,y(r.m)+5],A6:['start',g,y(r.m)+5],A1:['middle',0,y(r.lo)+19*k],R_thr:['middle',4,y(r.hi)-10]}[r.a];
+s+=`<text class="${big?'key':'lab'}" x="${X+q[1]}" y="${q[2]}" text-anchor="${q[0]}">${nm}</text><rect x="${X-14}" y="${y(r.hi)-12}" width="28" height="${y(r.lo)-y(r.hi)+24}" fill="transparent"/></g>`;});
+$('plane').innerHTML=s+'</svg>';
+const tip=$('tip');$('plane').querySelectorAll('[data-tip]').forEach(e=>{const r=ROWS.find(q=>q.a===e.dataset.tip);
+const show=ev=>{tip.innerHTML=`<b>${r.a==='A2'?'A2, A3, A4':an(r.a)}: ${fmt(r.m,4)}</b>[${fmt(r.lo)}–${fmt(r.hi)}]<br>Havale ${pct(r.ref)}, FN ${r.fn}, FP ${r.fp}`;tip.hidden=false;const b=tip.getBoundingClientRect();tip.style.left=clamp(ev.clientX+14,8,innerWidth-b.width-8)+'px';tip.style.top=clamp(ev.clientY-b.height-12,8,innerHeight)+'px';};
+e.addEventListener('pointermove',show);e.addEventListener('pointerdown',show);e.addEventListener('pointerleave',()=>{tip.hidden=true;});});
+}
+addEventListener('scroll',()=>{$('tip').hidden=true;},{passive:true});
+function mainTable(){document.querySelector('#mainTable tbody').innerHTML=ROWS.map(r=>`<tr role="row" class="${r.a==='A2'||r.a==='A7'?'hl':''}"><th role="rowheader">${an(r.a)}</th><td role="cell" class="w">${AN[r.a]}</td><td role="cell" class="n w">${fmt(r.m,4)} <span class="g">[${fmt(r.lo)}–${fmt(r.hi)}]</span></td><td role="cell" class="n c c1" data-l="Kaçırma">${r.fn}</td><td role="cell" class="n c" data-l="Yanlış alarm">${r.fp}</td><td role="cell" class="n c" data-l="Havale">${pct(r.ref)}</td></tr>`).join('');}
+
+/* Seçenek düğmeleri: yeniden çizimde klavye odağı korunur */
+function seg(id,keys,cur,label,on){const t=$(id),had=t.contains(document.activeElement);t.innerHTML='';keys.forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=label(k);b.setAttribute('aria-pressed',k===cur);b.onclick=()=>on(k);t.appendChild(b);if(had&&k===cur)b.focus();});}
+let HH='0.4',HF='10';
+function hv(){
+seg('hvH',Object.keys(HV),HH,k=>k.replace('.',','),k=>{HH=k;if(!HV[HH][HF])HF=Object.keys(HV[HH])[0];hv();});
+seg('hvF',Object.keys(HV[HH]),HF,k=>k==='tümü'?'tüm değerler':k,k=>{HF=k;hv();});
+const d=HV[HH][HF],row=(l,w,c,u)=>`<div class="row"><span>${l}</span><div class="bar"><i style="width:${w}%;--c:${c}"></i></div><span>${u}</span></div>`;
+$('hvOut').innerHTML=row('Havale',d[0],'var(--ref)','%'+fmt(d[0],1))+row('Kaçırılan (FN)',d[1]/582*100,'var(--mal)',d[1])+row('Yanlış alarm (FP)',d[2]/582*100,'var(--grey)',d[2])+`<p class="note" style="margin-top:12px">FN ve FP çubukları aynı ölçektedir; tam uzunluk 582'dir. c<sub>FN</sub>=10 ve 20 aynı sonucu verdi. Yalnızca kayıtlı ayarlar gösterilir. Yanlış alarm sayısı kaçırma maliyetiyle değişmez, çünkü kötü huylu eşiği (1 − c<sub>h</sub>) yalnız havale maliyetine bağlıdır.</p>`;
+}
+let HC='c_h=0.4';
+function heat(){
+seg('heatTabs',Object.keys(D.heat),HC,k=>k.split('=')[1].replace('.',','),k=>{HC=k;heat();});
+const g=D.heat[HC],fns=Object.keys(g),qs=Object.keys(g[fns[0]]);
+let h='<thead><tr><th scope="col" class="rh">c<sub>FN</sub> \\ c<sub>q</sub></th>'+qs.map(q=>`<th scope="col">${q.split('=')[1].replace('.',',')}</th>`).join('')+'</tr></thead><tbody>';
+fns.forEach(f=>{h+=`<tr><th scope="row" class="rh">${f.split('=')[1]}</th>`+qs.map(q=>{const x=g[f][q];return `<td class="cell c-${x[0]} ${x[1]?'dist':''}">${x[0]}</td>`;}).join('')+'</tr>';});
+$('heat').innerHTML=h+'</tbody>';
+}
+function refTable(){document.querySelector('#refTable tbody').innerHTML=D.ref.filter(r=>['A0','A2','A5','R_thr'].includes(r.agent)).map(r=>`<tr class="${r.agent==='A2'?'hl':''}"><td>${fmt(r.c_h,1)}</td><td>${an(r.agent)}</td><td class="n">%${fmt(r.referral_pct,1)}</td><td class="n">${fmt(r.mean_loss,4)}</td></tr>`).join('');}
+function degChart(){
+const W=$('degChart').clientWidth,k=rem(),H=280*Math.min(k,1.1),L=40*k,R=34*k,T=12,B=30*k;
+const x=l=>L+(l/0.75)*(W-L-R),y0=0.30,y1=0.41,y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
+const ser=[['a2','A2','var(--a2)'],['a3','A3','var(--ink)'],['a4','A4','var(--grey)']];
+const mk=(X,Y,n,c)=>n==='A2'?`<circle cx="${X}" cy="${Y}" r="4.5" fill="${c}"/>`:n==='A3'?`<rect x="${X-4}" y="${Y-4}" width="8" height="8" fill="${c}"/>`:`<path d="M${X} ${Y-5.5}l5.5 9.5h-11z" fill="${c}"/>`;
+let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="λ'ya göre ortalama kayıp, ucuz soru. Değerler yandaki tabloda.">`;
+[0.30,0.32,0.34,0.36,0.38,0.40].forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-7}" y="${y(v)+4}" text-anchor="end">${fmt(v,2)}</text>`;});
+DEG.forEach(r=>{s+=`<text x="${x(r.l)}" y="${H-7}" text-anchor="middle">λ=${fmt(r.l,2)}</text>`;});
+ser.forEach(([q,n,c])=>{s+=`<polyline points="${DEG.map(r=>x(r.l)+','+y(r[q])).join(' ')}" fill="none" stroke="${c}" stroke-width="2"/>`+DEG.map(r=>`<g><title>${n}, λ=${fmt(r.l,2)}: ${fmt(r[q],4)}</title>${mk(x(r.l),y(r[q]),n,c)}</g>`).join('')+`<text class="lab" x="${x(.75)+10}" y="${y(DEG[3][q])+4}">${n}</text>`;});
+$('degChart').innerHTML=s+'</svg>';
+$('degLegend').innerHTML=ser.map(([q,n,c])=>`<span><svg width="14" height="14" aria-hidden="true">${mk(7,7,n,c)}</svg>${n} ${AN[n]}</span>`).join('');
+document.querySelector('#degTable tbody').innerHTML=DEG.map(r=>`<tr><td>${fmt(r.l,2)}</td><td>0,01</td><td class="n">${fmt(r.a2,4)}</td><td class="n">${neg(r.a3-r.a2,4)}</td><td class="n">${neg(r.a4-r.a2,4)}</td></tr>`).join('');
+}
+
+/* Tema, sunum modu, menü */
+const mqDark=matchMedia('(prefers-color-scheme:dark)'),isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mqDark.matches;
+const themeLabel=()=>{$('themeBtn').textContent=isDark()?'Açık tema':'Koyu tema';
+// Elle seçilen tema, tarayıcı çubuğunun rengine de yansır
+document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>{m.content=(root.dataset.theme?isDark():i===1)?'#0a1211':'#0e312e';});};
+$('themeBtn').onclick=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('nbn-tema',t);}catch(e){}themeLabel();};
+mqDark.addEventListener('change',themeLabel);
+function draw(){render();plane();degChart();spy();edges();}
+function pres(on){const cur=[...document.querySelectorAll('h2')].filter(h=>h.getBoundingClientRect().top<innerHeight*.35).pop(),was=scrollY>40;
+root.classList.toggle('pres',on);$('presBtn').setAttribute('aria-pressed',on);draw();
+if(was&&cur)cur.scrollIntoView({behavior:'instant'});$(on?'presOff':'presBtn').focus({preventScroll:true});}
+$('presBtn').onclick=()=>pres(true);$('presOff').onclick=()=>pres(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('pres'))pres(false);});
+const links=[...$('nav').children];let active=null;
+function spy(){const end=scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-4;let i=0;links.forEach((a,j)=>{if(document.querySelector(a.getAttribute('href')).getBoundingClientRect().top<innerHeight*.35)i=j;});if(end)i=links.length-1;
+if(links[i]===active)return;active=links[i];links.forEach(a=>a===active?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+const n=$('nav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=active.offsetLeft-n.clientWidth/2+active.offsetWidth/2;}
+const edges=()=>{const n=$('nav'),m=n.scrollWidth-n.clientWidth;n.classList.toggle('l',m>4&&n.scrollLeft>4);n.classList.toggle('r',m>4&&n.scrollLeft<m-4);};
+$('nav').addEventListener('scroll',edges,{passive:true});
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;spy();});}},{passive:true});
 ['sFn','sH','sQ'].forEach(id=>$(id).addEventListener('input',render));
 $('truthBtn').onclick=()=>{S.shown=true;render();};
-$('resetBtn').onclick=()=>{S.asked=null;S.shown=false;render();};
-$('defBtn').onclick=()=>{$('sFn').value=10;$('sH').value=0.4;$('sQ').value=0.05;S.asked=null;S.shown=false;render();};
-$('presBtn').onclick=()=>{const on=!document.body.classList.contains('pres');document.body.classList.toggle('pres',on);$('presBtn').setAttribute('aria-pressed',on);};
-buildTabs();render();mainTable();hv();heat();refTable();degChart();
+$('resetBtn').onclick=e=>click(e,()=>{S.asked=null;S.shown=false;});
+$('defBtn').onclick=e=>click(e,()=>{$('sFn').value=10;$('sH').value=0.4;$('sQ').value=0.05;S.asked=null;S.shown=false;});
+buildTabs();mainTable();hv();heat();refTable();themeLabel();draw();
+let before;
+addEventListener('beforeprint',()=>{if(before)return;before={theme:root.dataset.theme,pres:root.classList.contains('pres')};root.classList.remove('pres');root.classList.add('print');root.dataset.theme='light';draw();});
+addEventListener('afterprint',()=>{if(!before)return;root.classList.remove('print');root.classList.toggle('pres',before.pres);if(before.theme)root.dataset.theme=before.theme;else delete root.dataset.theme;before=null;draw();});
+let vw=innerWidth,vh=innerHeight;addEventListener('resize',()=>{if(innerWidth!==vw||(innerHeight!==vh&&WIDE.matches)){vw=innerWidth;vh=innerHeight;draw();}});
+if(document.fonts)document.fonts.ready.then(draw);
 </script>
 </body>
 </html>

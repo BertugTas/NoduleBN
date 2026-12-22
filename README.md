@@ -1,6 +1,6 @@
 # NoduleBN — Cost-Sensitive Decision Agent for Lung Nodule Malignancy
 
-[![Demo](https://img.shields.io/badge/Demo-single%20HTML-teal)](demo/index.html)
+[![Live demo](https://img.shields.io/badge/Live%20demo-nodulebn--demo.vercel.app-0e312e)](https://nodulebn-demo.vercel.app)
 [![Dataset](https://img.shields.io/badge/Data-LIDC--IDRI-lightgrey)](https://www.cancerimagingarchive.net/collection/lidc-idri/)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
@@ -12,7 +12,7 @@ Fall 2026 · Instructor: Prof. Dr. Sabri Erdem
 
 > **Research prototype — not a clinical decision tool.** Costs are modelling assumptions; there is no external validation.
 
-![Results table from the interactive demo](assets/demo-results.png)
+![Decision map from the interactive demo: probability of malignancy against the cost of a missed cancer](assets/demo-decision-map.png)
 
 ---
 
@@ -55,14 +55,14 @@ Evaluation on LIDC-IDRI: 1,093 nodules, 582 patients, 3,394 leave-one-reader-out
 
 | Agent | Mean loss [95% CI] | FN | FP | Referral |
 |-------|-------------------|----|----|----------|
-| A0 Always refer | 0.400 | 0 | 0 | 100.0% |
-| A1 CNN threshold | 0.443 [0.384–0.510] | 48 | 1022 | 0.0% |
-| **A2 CNN + BN** | **0.326 [0.314–0.340]** | **0** | **83** | **75.5%** |
-| A3 One-step VOI | 0.326 [0.314–0.340] | 0 | 83 | 75.5% |
-| A4 3-step expectimax | 0.326 [0.314–0.340] | 0 | 83 | 75.5% |
-| A5 True findings (reference) | 0.294 [0.266–0.330] | 16 | 188 | 47.8% |
-| A6 Fixed size rule | 0.666 [0.550–0.791] | 172 | 209 | 24.5% |
-| A7 Diameter only | 0.306 [0.287–0.329] | 3 | 173 | 61.7% |
+| A0 Always refer | 0.4000 | 0 | 0 | 100.0% |
+| A1 CNN threshold | 0.4425 [0.384–0.510] | 48 | 1022 | 0.0% |
+| **A2 CNN + BN** | **0.3264 [0.314–0.340]** | **0** | **83** | **75.5%** |
+| A3 One-step VOI | 0.3264 [0.314–0.340] | 0 | 83 | 75.5% |
+| A4 3-step expectimax | 0.3264 [0.314–0.340] | 0 | 83 | 75.5% |
+| A5 True findings (reference) | 0.2938 [0.266–0.330] | 16 | 188 | 47.8% |
+| A6 Fixed size rule | 0.6662 [0.550–0.791] | 172 | 209 | 24.5% |
+| A7 Diameter only | 0.3065 [0.287–0.329] | 3 | 173 | 61.7% |
 
 What we showed and what we could not:
 
@@ -76,18 +76,20 @@ What we showed and what we could not:
 
 ## Interactive Demo
 
-`demo/index.html` is a single self-contained page — open it in any browser (internet is only used for web fonts). It shows recorded project outputs; it does not run the model.
+**Live:** [nodulebn-demo.vercel.app](https://nodulebn-demo.vercel.app) (interface in Turkish)
 
-- **Case lab** — 7 real cases, cost sliders, value-of-information table, "what if one finding changed".
-- **Results** — all agents A0–A7 with confidence intervals.
-- **Referral trade-off** — how referral, FN and FP move with c_h and c_FN.
-- **Cost map** — which agent wins under which costs.
-- **Sensor degradation** — simulated corruption of CNN findings (a simulation, not a test).
-- **Why refer?** — counterfactual explanation over all 2,562 referrals.
+The demo is one self-contained page, `demo/index.html`, that also opens locally in any browser; internet is only used for web fonts. It shows recorded project outputs and does not run the model.
 
-![Referral trade-off and cost map](assets/demo-referral-tradeoff.png)
+- **Decision map** — seven real cases placed by probability of malignancy; three cost sliders move the boundaries between *benign*, *refer* and *malignant*.
+- **Case details** — value of asking each finding, "what if one finding changed", recorded agent decisions, and the true label on request.
+- **Results** — agents A0–A7 and single-reader references, by mean loss and referral rate, with confidence intervals.
+- **Referral trade-off and cost map** — how referral, FN and FP move with c_h and c_FN, and which agent has the lowest loss.
+- **Sensor degradation** — simulated corruption of the CNN findings.
+- **Limits** — what the project did and did not show.
 
-![Sensor degradation and counterfactual summary](assets/demo-sensor-counterfactual.png)
+![Mean loss with confidence intervals against referral rate, and the results table](assets/demo-results.png)
+
+![Referral trade-off and lowest-loss agent by cost setting](assets/demo-costs.png)
 
 ---
 
@@ -96,7 +98,8 @@ What we showed and what we could not:
 ```
 NoduleBN/
 ├── demo/
-│   └── index.html      # Interactive results demo (single file)
+│   ├── index.html      # Interactive results demo (single file)
+│   └── og.png          # Link preview image
 ├── assets/             # Screenshots used in this README
 ├── LICENSE
 └── README.md
